@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PrivTeach</title>
+  <meta name="description" content="PrivTeach is a study companion that gives you a hint only when you need one. Available now for LyX on Windows and Overleaf in Chrome. iPad is coming soon." />
+  <meta property="og:title" content="PrivTeach" />
+  <meta property="og:description" content="Your private tutor, quietly by your side. Available now for LyX on Windows and Overleaf in Chrome." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <nav class="wrap nav">
+      <a href="#overview" class="logo" aria-label="PrivTeach"><span class="mark"><span></span></span><span dir="ltr"><b>Priv</b>Teach</span></a>
+      <ul class="nav-links">
+        <li><a href="#why" data-i18n="nav.why"></a></li>
+        <li><a href="#demo" data-i18n="nav.demo"></a></li>
+        <li><a href="#how" data-i18n="nav.how"></a></li>
+        <li><a href="#platforms" data-i18n="nav.platforms"></a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="lang" role="group" data-i18n-aria="nav.lang" dir="ltr">
+          <button type="button" data-lang="en" aria-label="English">EN</button>
+          <button type="button" data-lang="he" aria-label="עברית">עב</button>
+        </div>
+        <a href="#waitlist" class="btn btn-small" data-i18n="nav.join"></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="overview" class="hero">
+      <div class="wrap center">
+        <h1 class="display h-hero" data-i18n="hero.title"></h1>
+        <p class="lede" data-i18n="hero.sub"></p>
+        <div class="cta-row">
+          <a href="#why" class="btn btn-primary" data-i18n="hero.primary"></a>
+          <a href="#waitlist" class="btn btn-quiet" data-i18n="hero.secondary"></a>
+        </div>
+        <ul class="avail-strip">
+          <li><span class="dot on"></span><span data-i18n="avail.lyx"></span></li>
+          <li><span class="dot on"></span><span data-i18n="avail.overleaf"></span></li>
+          <li class="soon"><span class="dot soon"></span><span data-i18n="avail.ipad"></span><span class="soon-pill" data-i18n="platforms.soon"></span></li>
+        </ul>
+      </div>
+      <div class="wrap">
+        <div class="hero-shot" role="img" data-i18n-aria="hero.alt">
+          <div class="frame">
+            <div class="winbar"><span class="lights"><i></i><i></i><i></i></span><span class="wintitle" data-i18n="hero.doc"></span><span></span></div>
+            <div class="hero-grid">
+              <div class="hero-q">
+                <div class="sheet" data-i18n="hero.sheet"></div>
+                <p data-i18n-fmt="hero.q"></p>
+                <ol class="parts" id="hero-parts"></ol>
+              </div>
+              <div class="paper hero-paper">
+                <div class="hand-lines" dir="ltr" id="hero-lines"></div>
+              </div>
+            </div>
+          </div>
+          <div class="glass hero-hint"><span class="mark live"><span></span></span><span data-i18n-fmt="hero.hint"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section id="why" class="section why">
+      <div class="wrap">
+        <h2 class="display h-section center narrow-wide" data-i18n="why.title"></h2>
+        <p class="lede center" data-i18n="why.sub"></p>
+
+        <div class="surface-switch" role="group" data-i18n-aria="why.pick">
+          <button type="button" data-surface="lyx"><span data-logo="lyx"></span><span data-i18n="why.s.lyx"></span></button>
+          <button type="button" data-surface="overleaf"><span data-logo="overleaf"></span><span data-i18n="why.s.overleaf"></span></button>
+          <button type="button" data-surface="ipad"><span class="lg-pair"><span data-logo="goodnotes"></span><span data-logo="notability"></span></span><span data-i18n="why.s.ipad"></span> <small class="soon-tag" data-i18n="platforms.soon"></small></button>
+        </div>
+
+        <div class="player" id="why-player">
+          <div class="surface stage" id="why-stage" aria-live="off"></div>
+          <div class="cap" id="why-cap" aria-live="polite"></div>
+          <div class="pctrl">
+            <button type="button" class="pbtn" id="why-play" data-i18n-aria="why.pause">❚❚</button>
+            <button type="button" class="pseg" data-scene="0"><span class="pfill"></span><span class="plabel" data-i18n="why.one.t"></span></button>
+            <button type="button" class="pseg" data-scene="1"><span class="pfill"></span><span class="plabel" data-i18n="why.two.t"></span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMO -->
+    <section id="demo" class="mist section">
+      <div class="wrap">
+        <h2 class="display h-section" data-i18n="demo.title"></h2>
+        <p class="demo-line" data-i18n="demo.line"></p>
+        <div class="demo-grid">
+          <div class="demo-controls">
+            <fieldset>
+              <legend class="sr" data-i18n="demo.dial"></legend>
+              <div class="dial-row">
+                <div class="dial" id="dial" aria-hidden="true"><div class="knob"><i class="needle" id="needle"></i></div></div>
+                <div class="opts" id="mode-opts"></div>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend class="sr" data-i18n="demo.scenario"></legend>
+              <div class="opts" id="scenario-opts"></div>
+            </fieldset>
+          </div>
+          <div class="frame demo-frame" role="group" data-i18n-aria="demo.workspace">
+            <div class="winbar"><span class="lights"><i></i><i></i><i></i></span><span class="wintitle" id="demo-doc"></span><span></span></div>
+            <div class="demo-q"><p id="demo-q"></p>
+              <svg class="roof" viewBox="0 0 120 92" aria-hidden="true" dir="ltr"><path d="M4 88H116" stroke="#1d1d1f" stroke-width="1.5"/><path d="M14 88V46H50V88" fill="#e8e8ed" stroke="#1d1d1f" stroke-width="1.5"/><path d="M22 56h7v8h-7zM35 56h7v8h-7zM22 71h7v8h-7zM35 71h7v8h-7z" fill="#fff"/><path d="M46 42C58 -6 78 -6 92 84" fill="none" stroke="#86868b" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="46" cy="40" r="5" fill="#0071e3"/></svg>
+            </div>
+            <div class="paper demo-paper">
+              <div class="hand-lines numbered" dir="ltr" id="demo-lines"></div>
+              <div id="demo-overlay"></div>
+            </div>
+            <div class="demo-status">
+              <div class="status-text"><div class="status-main" id="status-main" aria-live="polite"></div><div id="status-why" hidden></div></div>
+              <div class="status-btns">
+                <button type="button" class="link" id="reopen" hidden data-i18n="demo.reopen"></button>
+                <button type="button" class="link" id="replay">↺ <span data-i18n="demo.replay"></span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW (compact) -->
+    <section id="how" class="section how">
+      <div class="wrap">
+        <div class="how-card">
+          <h2 class="display h-how" data-i18n="bento.title"></h2>
+          <ul class="how-list">
+            <li><span class="how-ic">◐</span><div><b data-i18n="bento.f0.t"></b><span data-i18n="bento.f0.d"></span></div></li>
+            <li><span class="how-ic">?</span><div><b data-i18n="bento.f1.t"></b><span data-i18n="bento.f1.d"></span></div></li>
+            <li><span class="how-ic">⏱</span><div><b data-i18n="bento.f2.t"></b><span data-i18n="bento.f2.d"></span></div></li>
+            <li><span class="how-ic">◎</span><div><b data-i18n="bento.f3.t"></b><span data-i18n="bento.f3.d"></span></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATFORMS -->
+    <section id="platforms" class="dark section">
+      <div class="wrap">
+        <h2 class="display h-section center narrow" data-i18n="platforms.title"></h2>
+        <p class="lede center dim" data-i18n="platforms.sub"></p>
+        <div class="carousel">
+        <div class="plat-grid" id="plat-track" tabindex="0" data-i18n-aria="platforms.title">
+          <article class="plat">
+            <div class="plat-top"><span data-logo="lyx" class="big"></span><span class="badge on" data-i18n="platforms.now"></span></div>
+            <h3 data-i18n="platforms.lyx.t"></h3>
+            <p data-i18n="platforms.lyx.d"></p>
+            <div class="device laptop" role="img" data-i18n-aria="platforms.lyxAlt">
+              <div class="screen">
+                <div class="app-win lyx" dir="ltr">
+                  <div class="lyx-menu"><span>File</span><span>Edit</span><span>View</span><span>Insert</span><span>Document</span></div>
+                  <div class="lyx-page">
+                    <div class="lyx-h">Lab report: damped oscillator</div>
+                    <div class="bars-text"><i style="width:94%"></i><i style="width:88%"></i><i style="width:62%"></i></div>
+                    <div class="lyx-math">x(t) = A e<sup>−γt</sup> cos(ωt + φ)</div>
+                    <div class="bars-text"><i style="width:90%"></i><i style="width:46%"></i></div>
+                  </div>
+                </div>
+                <div class="glass dev-hint"><span class="mark live"><span></span></span><span data-i18n="platforms.lyxHint"></span></div>
+              </div>
+              <div class="base"></div>
+            </div>
+          </article>
+          <article class="plat">
+            <div class="plat-top"><span data-logo="overleaf" class="big"></span><span class="badge on" data-i18n="platforms.now"></span></div>
+            <h3 data-i18n="platforms.overleaf.t"></h3>
+            <p data-i18n="platforms.overleaf.d"></p>
+            <div class="device browser" role="img" data-i18n-aria="platforms.overleafAlt">
+              <div class="chrome-bar"><span class="lights"><i></i><i></i><i></i></span><span class="tab">Overleaf · Lab report</span></div>
+              <div class="ol" dir="ltr">
+                <div class="ol-src"><div><span class="kw">\section</span>{Results}</div><div class="bars-text"><i style="width:92%"></i><i style="width:80%"></i></div><div><span class="kw">\section</span>{Conclusion}</div><div class="bars-text"><i style="width:88%"></i><i style="width:95%"></i><i style="width:40%"></i></div></div>
+                <div class="ol-pdf"><div class="pdf-page"><b>3&nbsp;&nbsp;Results</b><svg viewBox="0 0 160 56"><path d="M2 2V52H158" stroke="#1d1d1f" fill="none"/><path id="decay" fill="none" stroke="#0071e3" stroke-width="1.6"/></svg><b>4&nbsp;&nbsp;Conclusion</b><div class="bars-text"><i style="width:100%"></i><i style="width:84%"></i></div></div></div>
+              </div>
+              <div class="glass dev-hint"><span class="mark live"><span></span></span><span data-i18n="platforms.overleafHint"></span></div>
+            </div>
+          </article>
+          <article class="plat soon-card">
+            <div class="soon-text">
+            <div class="plat-top"><span data-logo="goodnotes" class="big"></span><span data-logo="notability" class="big"></span><span class="badge soon" data-i18n="platforms.soon"></span></div>
+            <h3 data-i18n="platforms.ipad.t"></h3>
+            <p data-i18n="platforms.ipad.d"></p>
+            <a href="#waitlist" class="btn btn-light" data-i18n="platforms.ipadCta"></a>
+          </div>
+          <div class="device ipad" role="img" data-i18n-aria="platforms.ipadAlt">
+            <div class="ipad-screen">
+              <div class="ipad-q"><p data-i18n="platforms.ipadQ"></p><div class="bars-text"><i style="width:100%"></i><i style="width:80%"></i><i style="width:60%"></i></div></div>
+              <div class="paper" dir="ltr"><div class="hand ipad-eq">y = 15 + 20t − 5t<sup>2</sup></div><svg viewBox="0 0 240 150" fill="none" stroke-linecap="round"><path d="M18 8C17 50 19 100 18 138C70 137 150 139 230 137" stroke="#23304d" stroke-width="2.2"/><path id="parabola" stroke="#0071e3" stroke-width="3"/></svg></div>
+            </div>
+          </div>
+        </article>
+
+        </div>
+        <div class="car-nav"><button type="button" class="car-btn" id="car-prev" data-i18n-aria="platforms.prev">‹</button><span class="car-dots" id="car-dots"></span><button type="button" class="car-btn" id="car-next" data-i18n-aria="platforms.next">›</button></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- WAITLIST -->
+    <section id="waitlist" class="mist section">
+      <div class="wrap">
+        <div class="frame wait-card">
+          <div>
+            <h2 class="display h-wait" data-i18n="wait.title"></h2>
+            <p class="lede left" data-i18n="wait.sub"></p>
+            <p class="muted privacy" data-i18n="wait.privacy"></p>
+          </div>
+          <div id="wait-area">
+            <form id="wait-form" novalidate>
+              <label for="wl-name" data-i18n="wait.name"></label>
+              <input id="wl-name" name="name" type="text" autocomplete="name" data-i18n-ph="wait.namePh" required />
+              <label for="wl-email" data-i18n="wait.email"></label>
+              <input id="wl-email" name="email" type="email" dir="ltr" autocomplete="email" data-i18n-ph="wait.ph" required />
+              <label for="wl-phone" data-i18n="wait.phone"></label>
+              <input id="wl-phone" name="phone" type="tel" dir="ltr" autocomplete="tel" inputmode="tel" data-i18n-ph="wait.phonePh" required />
+              <fieldset>
+                <legend data-i18n="wait.pick"></legend>
+                <div class="checks" id="device-checks"></div>
+              </fieldset>
+              <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <p id="wl-error" role="alert" class="error"></p>
+              <button type="submit" class="btn btn-primary full" id="wl-submit" data-i18n="wait.submit"></button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mist foot">
+    <div class="wrap foot-row">
+      <span dir="ltr">© 2026 PrivTeach</span>
+      <ul>
+        <li><a href="#overview" data-i18n="nav.overview"></a></li>
+        <li><a href="#demo" data-i18n="nav.demo"></a></li>
+        <li><a href="#platforms" data-i18n="nav.platforms"></a></li>
+        <li><a href="#waitlist" data-i18n="nav.join"></a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/i18n.js"></script>
+  <script src="assets/app.js"></script>
+
+</body>
+</html>
