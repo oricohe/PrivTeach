@@ -15,6 +15,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .btn.full{padding-inline:12px;font-size:16px}
   .product-shot{margin-top:32px}
   .dl-card{padding:22px 20px}
+  .key-card{padding:24px 20px;gap:20px;scroll-margin-top:72px}
   main>section[id]{scroll-margin-top:24px}
 
   /* examples: tabs, what is happening, the window, then the hint levels */

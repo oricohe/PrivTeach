@@ -31,7 +31,7 @@
           <button type="button" data-lang="en" aria-label="English">EN</button>
           <button type="button" data-lang="he" aria-label="עברית">עב</button>
         </div>
-        <a href="#waitlist" class="btn btn-small" data-i18n="nav.join"></a>
+        <a href="#get-key" class="btn btn-small key-go" data-i18n="nav.join"></a>
       </div>
     </nav>
   </header>
@@ -44,7 +44,7 @@
         <p class="lede" data-i18n="hero.sub"></p>
         <div class="cta-row">
           <a href="#demo" class="btn btn-primary" data-i18n="hero.primary"></a>
-          <a href="#waitlist" class="btn btn-quiet" data-i18n="hero.secondary"></a>
+          <a href="#get-key" class="btn btn-quiet key-go" data-i18n="hero.secondary"></a>
         </div>
         <ul class="avail-strip">
           <li><span class="dot on"></span><span data-i18n="avail.lyx"></span></li>
@@ -187,7 +187,7 @@
             <div class="plat-top"><span data-logo="goodnotes" class="big"></span><span data-logo="notability" class="big"></span><span class="badge soon" data-i18n="platforms.soon"></span></div>
             <h3 data-i18n="platforms.ipad.t"></h3>
             <p data-i18n="platforms.ipad.d"></p>
-            <a href="#waitlist" class="btn btn-light" data-i18n="platforms.ipadCta"></a>
+            <a href="#get-key" data-product="ipad" class="btn btn-light key-go" data-i18n="platforms.ipadCta"></a>
           </div>
           <div class="device ipad" role="img" data-i18n-aria="platforms.ipadAlt">
             <div class="ipad-screen">
@@ -219,8 +219,9 @@
               <ol>
                 <li data-i18n="downloads.lyx.s1"></li>
                 <li data-i18n="downloads.lyx.s2"></li>
-                <li data-i18n="downloads.lyx.s3"></li>
+                <li><span data-i18n="downloads.lyx.s3"></span> <button type="button" class="btn btn-small key-go" data-product="lyx" data-i18n="key.get"></button></li>
                 <li data-i18n="downloads.lyx.s4"></li>
+                <li data-i18n="downloads.lyx.s5"></li>
               </ol>
             </details>
           </article>
@@ -234,55 +235,48 @@
               <ol>
                 <li data-i18n="downloads.chrome.s1"></li>
                 <li data-i18n="downloads.chrome.s2"></li>
-                <li data-i18n="downloads.chrome.s3"></li>
+                <li><span data-i18n="downloads.chrome.s3"></span> <button type="button" class="btn btn-small key-go" data-product="chrome" data-i18n="key.get"></button></li>
                 <li data-i18n="downloads.chrome.s4"></li>
               </ol>
             </details>
           </article>
         </div>
-        <p class="muted center dl-key" data-i18n="downloads.key"></p>
-      </div>
-    </section>
-
-    <!-- WAITLIST -->
-    <section id="waitlist" class="mist section">
-      <div class="wrap">
-        <div class="frame wait-card">
+        <span id="waitlist"></span><!-- keeps old links to the waitlist working -->
+        <div class="frame key-card" id="get-key">
           <div>
-            <h2 class="display h-wait" data-i18n="wait.title"></h2>
-            <p class="lede left" data-i18n="wait.sub"></p>
-            <p class="muted privacy" data-i18n="wait.privacy"></p>
+            <h3 class="display" data-i18n="key.title"></h3>
+            <p class="lede left" data-i18n="key.sub"></p>
+            <p class="muted privacy" data-i18n="key.privacy"></p>
           </div>
-          <div id="wait-area">
-            <form id="wait-form" novalidate>
-              <label for="wl-name" data-i18n="wait.name"></label>
-              <input id="wl-name" name="name" type="text" autocomplete="name" data-i18n-ph="wait.namePh" required />
-              <label for="wl-email" data-i18n="wait.email"></label>
-              <input id="wl-email" name="email" type="email" dir="ltr" autocomplete="email" data-i18n-ph="wait.ph" required />
-              <label for="wl-phone" data-i18n="wait.phone"></label>
-              <input id="wl-phone" name="phone" type="tel" dir="ltr" autocomplete="tel" inputmode="tel" data-i18n-ph="wait.phonePh" required />
+          <div id="key-area">
+            <form id="key-form" novalidate>
               <fieldset>
-                <legend data-i18n="wait.pick"></legend>
-                <div class="checks" id="device-checks"></div>
+                <legend data-i18n="key.pick"></legend>
+                <div class="key-opts" id="key-opts"></div>
               </fieldset>
-              <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-              <p id="wl-error" role="alert" class="error"></p>
-              <button type="submit" class="btn btn-primary full" id="wl-submit" data-i18n="wait.submit"></button>
+              <label for="k-name" data-i18n="form.name"></label>
+              <input id="k-name" name="name" type="text" autocomplete="name" data-i18n-ph="form.namePh" required />
+              <label for="k-email" data-i18n="key.email"></label>
+              <input id="k-email" name="email" type="email" dir="ltr" autocomplete="email" data-i18n-ph="form.ph" required />
+              <p id="k-error" role="alert" class="error"></p>
+              <button type="submit" class="btn btn-primary full" id="k-submit" data-i18n="key.submit"></button>
             </form>
           </div>
         </div>
       </div>
     </section>
+
   </main>
 
   <footer class="mist foot">
     <div class="wrap foot-row">
       <span dir="ltr">© 2026 PrivTeach</span>
+      <span id="ga-note" data-i18n="gaNote" hidden></span>
       <ul>
         <li><a href="#overview" data-i18n="nav.overview"></a></li>
         <li><a href="#demo" data-i18n="nav.demo"></a></li>
         <li><a href="#platforms" data-i18n="nav.platforms"></a></li>
-        <li><a href="#waitlist" data-i18n="nav.join"></a></li>
+        <li><a href="#get-key" class="key-go" data-i18n="nav.join"></a></li>
       </ul>
     </div>
   </footer>

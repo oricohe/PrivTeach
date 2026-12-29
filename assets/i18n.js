@@ -1,11 +1,11 @@
 /* PrivTeach site copy. Inline math goes between backticks; ^{..} is superscript. */
 window.I18N = {
   en: {
-    nav: { overview: "Overview", how: "How it works", demo: "Live demo", platforms: "Platforms", downloads: "Downloads", join: "Join the waitlist", lang: "Language" },
+    nav: { overview: "Overview", how: "How it works", demo: "Live demo", platforms: "Platforms", downloads: "Downloads", join: "Get your key", lang: "Language" },
     hero: {
       title: "Your private tutor, quietly by your side.",
       sub: "PrivTeach follows your work as you study. It notices when you hesitate or take a wrong turn, and steps in only as much as you allow.",
-      primary: "Try the demo", secondary: "Join Early Access"
+      primary: "Try the demo", secondary: "Get your key"
     },
     avail: { lyx: "Available now: LyX on Windows", overleaf: "Available now: Overleaf and Typst in Chrome", ipad: "iPad: GoodNotes and Notability" },
     demo: {
@@ -153,7 +153,7 @@ window.I18N = {
       dl: "Download", now: "Available now", soon: "Coming soon", prev: "Previous", next: "Next",
       lyx: { t: "LyX on Windows", d: "A side panel next to your LyX document that nudges you while you write." },
       overleaf: { t: "Overleaf and Typst in Chrome", d: "One Chrome extension that works right inside your Overleaf or Typst project." },
-      ipad: { t: "iPad: GoodNotes and Notability", d: "We’re building PrivTeach for your handwritten notes in GoodNotes and Notability. Join the waitlist to hear first when it’s ready." },
+      ipad: { t: "iPad: GoodNotes and Notability", d: "We’re building PrivTeach for your handwritten notes in GoodNotes and Notability. Leave your email to hear first when it’s ready." },
       ipadCta: "Tell me when iPad is ready",
       lyxHint: "Your fit decays too fast. Which term sets the damping?",
       overleafHint: "Your conclusion mentions damping. Where did you measure it?",
@@ -162,44 +162,50 @@ window.I18N = {
     },
     downloads: {
       title: "Downloads", how: "How to install",
-      key: "PrivTeach needs a Kotama key. To get one, contact the PrivTeach team.",
       lyx: { t: "PrivTeach for LyX", d: "A side panel next to your LyX document that nudges you while you write.", cta: "Download for Windows (32 MB)",
         s1: "Move PrivTeach.exe from your downloads to a permanent place, such as the desktop. It’s one file, with nothing to extract.",
         s2: "Double-click PrivTeach.exe. If Windows warns about an unknown publisher, choose “More info”, then “Run anyway”.",
-        s3: "The first time, connect LyX while it’s closed and paste your Kotama key.",
-        s4: "Add an assignment with its PDF, open a document in LyX and press Start." },
+        s3: "Get your Kotama key. Press here, and you’ll have it right away:",
+        s4: "The first time, connect LyX while it’s closed and paste your key.",
+        s5: "Add an assignment with its PDF, open a document in LyX and press Start." },
       chrome: { t: "PrivTeach for Chrome", d: "A Chrome extension that works right inside your Overleaf or Typst project.", cta: "Download for Chrome",
         s1: "Extract the zip to a permanent place, then open chrome://extensions in Chrome.",
-        s2: "Turn on Developer mode in the top corner.",
-        s3: "Click “Load unpacked”.",
-        s4: "Pick the privteach-extension folder that has manifest.json inside. Then open PrivTeach from the toolbar and paste your Kotama key under “Kotama.ai Agent Settings” and press Save Settings." }
+        s2: "Turn on Developer mode in the top corner, click “Load unpacked” and pick the privteach-extension folder that has manifest.json inside.",
+        s3: "Get your Kotama key. Press here, and you’ll have it right away:",
+        s4: "Open PrivTeach from the toolbar, paste your key under “Kotama.ai Agent Settings” and press Save Settings." }
     },
-    wait: {
-      title: "Be first to study with it.",
-      sub: "Leave your name, Gmail and phone number. We’ll get in touch when your invite is ready.",
-      privacy: "We use your name, email and phone only to contact you about PrivTeach. They’re never shown publicly or shared.",
+    key: {
+      get: "Get your key", title: "Get your key, or join the iPad list",
+      sub: "LyX and Chrome: your Kotama key shows up here right away. iPad: leave your email and we’ll write to you when the app is out.",
+      privacy: "We use your name and email to give each person one key, and for news about PrivTeach. Your key is personal, so please don’t share it.",
+      pick: "What do you use?", email: "Email address",
+      opts: [["lyx", "LyX", "Windows", "lyx"], ["chrome", "Overleaf or Typst", "Chrome extension", "overleaf"], ["ipad", "iPad", "Coming soon", "goodnotes"]],
+      submit: "Get my key", submitIpad: "Tell me when it’s out", sending: "Sending…",
+      badPick: "Choose what you use.",
+      fail: "That didn’t go through. Check your connection and try again.",
+      keyT: "Here’s your key", copy: "Copy key", copied: "Copied", save: "Save this key now, somewhere safe. We don’t email it, and you’ll paste it into PrivTeach.",
+      takenT: "This address already has a key", taken: "To protect it, we only show it again in the browser where {e} first got it. Open this page there, or look where you saved it.",
+      next: "Then paste it into PrivTeach, as in the last steps of “How to install”.",
+      waitT: "No keys left right now", wait: "New ones are on the way. Come back to this page in a couple of hours and ask again with {e}.",
+      ipadT: "You’re on the iPad list", ipad: "You’ll get your key with the upcoming iPad app. We’ll write to {e} when it’s out.",
+      again: "Use another email address", retry: "Back to the form"
+    },
+    gaNote: "This site uses Google Analytics cookies to count visits.",
+    form: {
       name: "Full name", namePh: "Your name",
-      email: "Gmail address", ph: "you@gmail.com",
-      phone: "Phone number", phonePh: "050-123-4567",
-      pick: "What do you want to use?",
-      devices: [["LyX", "Windows", "lyx-windows", "lyx"], ["Overleaf", "Chrome", "overleaf-chrome", "overleaf"], ["Typst", "Chrome", "typst-chrome", "typst"], ["GoodNotes", "iPad · coming soon", "ipad-goodnotes", "goodnotes"], ["Notability", "iPad · coming soon", "ipad-notability", "notability"]],
-      submit: "Join Early Access", sending: "Joining…",
+      ph: "you@gmail.com",
       badName: "Enter your name.",
       badEmail: "Enter a full email address, like name@gmail.com.",
-      badPhone: "Enter a phone number with at least 9 digits.",
-      badPlatform: "Choose at least one option.",
-      fail: "We couldn’t add you. Check your connection and try again.",
-      notReady: "Sign-ups open very soon. Please try again later.",
-      done: "You’re on the list", confirm: "We’ll write to {e}.", again: "Sign up someone else"
+      notReady: "Sign-ups open very soon. Please try again later."
     }
   },
 
   he: {
-    nav: { overview: "סקירה", how: "איך זה עובד", demo: "הדגמה חיה", platforms: "פלטפורמות", downloads: "הורדות", join: "לרשימת ההמתנה", lang: "שפה" },
+    nav: { overview: "סקירה", how: "איך זה עובד", demo: "הדגמה חיה", platforms: "פלטפורמות", downloads: "הורדות", join: "לקבלת מפתח", lang: "שפה" },
     hero: {
       title: "המורה הפרטי שלך, בשקט לצד המסך.",
       sub: "PrivTeach עוקב אחרי העבודה שלך בזמן הלמידה. הוא מזהה היסוס או פנייה לא נכונה, ומתערב רק במידה שבחרת.",
-      primary: "לנסות את ההדגמה", secondary: "להצטרף לגישה מוקדמת"
+      primary: "לנסות את ההדגמה", secondary: "לקבלת המפתח"
     },
     avail: { lyx: "זמין עכשיו: LyX ב-Windows", overleaf: "זמין עכשיו: Overleaf ו-Typst ב-Chrome", ipad: "iPad: GoodNotes ו-Notability" },
     demo: {
@@ -347,7 +353,7 @@ window.I18N = {
       dl: "הורדה", now: "זמין עכשיו", soon: "בקרוב", prev: "הקודם", next: "הבא",
       lyx: { t: "LyX ב-Windows", d: "פאנל צד ליד מסמך ה-LyX שלך, שמכוון אותך תוך כדי כתיבה." },
       overleaf: { t: "Overleaf ו-Typst ב-Chrome", d: "תוסף אחד ל-Chrome, שעובד ישירות בתוך פרויקט ה-Overleaf או ה-Typst שלך." },
-      ipad: { t: "iPad: GoodNotes ו-Notability", d: "אנחנו בונים את PrivTeach לסיכומים בכתב יד ב-GoodNotes וב-Notability. הצטרפו לרשימת ההמתנה כדי לשמוע ראשונים כשהוא מוכן." },
+      ipad: { t: "iPad: GoodNotes ו-Notability", d: "אנחנו בונים את PrivTeach לסיכומים בכתב יד ב-GoodNotes וב-Notability. השאירו אימייל כדי לשמוע ראשונים כשהוא מוכן." },
       ipadCta: "לעדכן אותי כש-iPad מוכן",
       lyxHint: "ההתאמה דועכת מהר מדי. איזה איבר קובע את הריסון?",
       overleafHint: "המסקנה מזכירה ריסון. איפה מדדת אותו?",
@@ -356,35 +362,41 @@ window.I18N = {
     },
     downloads: {
       title: "הורדות", how: "איך מתקינים",
-      key: "כדי להשתמש ב-PrivTeach צריך מפתח Kotama. לקבלת מפתח, פנו לצוות PrivTeach.",
       lyx: { t: "PrivTeach ל-LyX", d: "פאנל צד ליד מסמך ה-LyX שלך, שמכוון אותך תוך כדי כתיבה.", cta: "הורדה ל-Windows (32 MB)",
         s1: "העבירו את PrivTeach.exe מתיקיית ההורדות למקום קבוע, למשל שולחן העבודה. זה קובץ אחד, ואין מה לחלץ.",
         s2: "לחצו פעמיים על PrivTeach.exe. אם Windows מזהיר מפני מפרסם לא מוכר, בחרו ״מידע נוסף״ ואז ״הפעל בכל זאת״.",
-        s3: "בפעם הראשונה, חברו את LyX כשהוא סגור והדביקו את מפתח ה-Kotama.",
-        s4: "הוסיפו מטלה עם ה-PDF שלה, פתחו מסמך ב-LyX ולחצו ״התחל״." },
+        s3: "קבלו מפתח Kotama. לוחצים כאן, והוא אצלכם מיד:",
+        s4: "בפעם הראשונה, חברו את LyX כשהוא סגור והדביקו את המפתח.",
+        s5: "הוסיפו מטלה עם ה-PDF שלה, פתחו מסמך ב-LyX ולחצו ״התחל״." },
       chrome: { t: "PrivTeach ל-Chrome", d: "תוסף ל-Chrome שעובד ישירות בתוך פרויקט ה-Overleaf או ה-Typst שלך.", cta: "הורדה ל-Chrome",
         s1: "חלצו את ה-zip למקום קבוע, ואז פתחו את chrome://extensions בדפדפן Chrome.",
-        s2: "הפעילו את Developer mode (מצב פיתוח) בפינה העליונה.",
-        s3: "לחצו על Load unpacked (טעינת תוסף שלא נארז).",
-        s4: "בחרו את התיקייה privteach-extension שבתוכה נמצא manifest.json. אחר כך פתחו את PrivTeach מסרגל הכלים הדביקו את מפתח ה-Kotama תחת Kotama.ai Agent Settings ולחצו Save Settings." }
+        s2: "הפעילו את Developer mode (מצב פיתוח) בפינה העליונה, לחצו על Load unpacked (טעינת תוסף שלא נארז) ובחרו את התיקייה privteach-extension שבתוכה נמצא manifest.json.",
+        s3: "קבלו מפתח Kotama. לוחצים כאן, והוא אצלכם מיד:",
+        s4: "פתחו את PrivTeach מסרגל הכלים, הדביקו את המפתח תחת Kotama.ai Agent Settings ולחצו Save Settings." }
     },
-    wait: {
-      title: "ללמוד איתו לפני כולם.",
-      sub: "השאירו שם, Gmail ומספר טלפון. ניצור קשר כשההזמנה שלכם מוכנה.",
-      privacy: "נשתמש בשם, באימייל ובטלפון רק כדי ליצור איתכם קשר לגבי PrivTeach. הם לא מוצגים בפומבי ולא מועברים לאף אחד.",
+    key: {
+      get: "לקבלת המפתח", title: "מקבלים מפתח, או נרשמים ל-iPad",
+      sub: "ב-LyX וב-Chrome: מפתח ה-Kotama שלכם מופיע כאן מיד. ב-iPad: משאירים אימייל, ונכתוב לכם כשהאפליקציה תצא.",
+      privacy: "נשתמש בשם ובאימייל כדי לתת לכל אחד מפתח אחד, ולעדכונים על PrivTeach. המפתח אישי, אז אל תעבירו אותו לאחרים.",
+      pick: "במה אתם משתמשים?", email: "כתובת אימייל",
+      opts: [["lyx", "LyX", "Windows", "lyx"], ["chrome", "Overleaf או Typst", "תוסף ל-Chrome", "overleaf"], ["ipad", "iPad", "בקרוב", "goodnotes"]],
+      submit: "לקבלת המפתח שלי", submitIpad: "עדכנו אותי כשזה יוצא", sending: "שולחים…",
+      badPick: "בחרו במה אתם משתמשים.",
+      fail: "הבקשה לא נשלחה. בדקו את החיבור ונסו שוב.",
+      keyT: "זה המפתח שלך", copy: "להעתקת המפתח", copied: "הועתק", save: "שמרו את המפתח עכשיו, במקום בטוח. הוא לא נשלח במייל, ותדביקו אותו ב-PrivTeach.",
+      takenT: "לכתובת הזאת כבר יש מפתח", taken: "כדי לשמור עליו, הוא מוצג שוב רק בדפדפן שבו {e} קיבל אותו בפעם הראשונה. פתחו שם את הדף הזה, או חפשו איפה ששמרתם אותו.",
+      next: "אחר כך הדביקו אותו ב-PrivTeach, כמו בשלבים האחרונים של ״איך מתקינים״.",
+      waitT: "אין כרגע מפתחות פנויים", wait: "חדשים בדרך. חזרו לדף הזה בעוד שעתיים בערך ובקשו שוב עם {e}.",
+      ipadT: "נרשמת לרשימת ה-iPad", ipad: "המפתח שלך יגיע עם האפליקציה ל-iPad, שתצא בקרוב. נכתוב אל {e} כשהיא תצא.",
+      again: "להשתמש בכתובת אחרת", retry: "חזרה לטופס"
+    },
+    gaNote: "האתר משתמש בעוגיות של Google Analytics כדי לספור ביקורים.",
+    form: {
       name: "שם מלא", namePh: "השם שלך",
-      email: "כתובת Gmail", ph: "you@gmail.com",
-      phone: "מספר טלפון", phonePh: "050-123-4567",
-      pick: "במה תרצו להשתמש?",
-      devices: [["LyX", "Windows", "lyx-windows", "lyx"], ["Overleaf", "Chrome", "overleaf-chrome", "overleaf"], ["Typst", "Chrome", "typst-chrome", "typst"], ["GoodNotes", "iPad · בקרוב", "ipad-goodnotes", "goodnotes"], ["Notability", "iPad · בקרוב", "ipad-notability", "notability"]],
-      submit: "להצטרף לגישה מוקדמת", sending: "רושמים…",
+      ph: "you@gmail.com",
       badName: "צריך למלא שם.",
       badEmail: "צריך כתובת אימייל מלאה, למשל name@gmail.com.",
-      badPhone: "צריך מספר טלפון עם 9 ספרות לפחות.",
-      badPlatform: "צריך לבחור לפחות אפשרות אחת.",
-      fail: "לא הצלחנו לרשום אותך. כדאי לבדוק את החיבור ולנסות שוב.",
-      notReady: "ההרשמה נפתחת ממש בקרוב. נסו שוב מאוחר יותר.",
-      done: "נרשמת בהצלחה לרשימת ההמתנה", confirm: "נכתוב אל {e}.", again: "לרשום מישהו נוסף"
+      notReady: "ההרשמה נפתחת ממש בקרוב. נסו שוב מאוחר יותר."
     }
   }
 };

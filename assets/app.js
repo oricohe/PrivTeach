@@ -93,80 +93,122 @@
     $("parabola").setAttribute("d", p);
   })();
 
-  /* ---------- Download buttons in the platform cards: scroll down, then the matching download glows ---------- */
+  /* ---------- visitor stats: only when config.js has a Google Analytics ID ---------- */
+  function track(name, data) { if (window.gtag) gtag("event", name, data); }
+  if (/^G-\w+$/.test(CFG.analyticsId || "")) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date()); gtag("config", CFG.analyticsId);
+    var ga = h("script"); ga.async = true; ga.src = "https://www.googletagmanager.com/gtag/js?id=" + CFG.analyticsId;
+    document.head.appendChild(ga);
+    $("ga-note").hidden = false;
+  }
+
+  /* ---------- scroll down to a card, then it glows for about a second ---------- */
+  function goGlow(card, to, focus) {
+    var stacked = matchMedia("(max-width:767px)").matches;
+    (stacked ? card : to).scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: stacked && card.offsetHeight < innerHeight - 80 ? "center" : "start" });
+    var last = -1, still = 0, tries = 0;
+    var t = setInterval(function () {                      // wait until the scrolling has stopped
+      still = scrollY === last ? still + 1 : 0; last = scrollY;
+      if (still < 3 && ++tries < 60) return;
+      clearInterval(t);
+      document.querySelectorAll(".glow").forEach(function (c) { c.classList.remove("glow"); });
+      void card.offsetWidth; card.classList.add("glow");
+      if (focus) focus.focus({ preventScroll: true });
+      setTimeout(function () { card.classList.remove("glow"); }, 1100);
+    }, 50);
+  }
   document.querySelectorAll(".plat-get").forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      e.preventDefault();
-      var card = $(a.hash.slice(1)), stacked = matchMedia("(max-width:767px)").matches;
-      (stacked ? card : $("downloads")).scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: stacked ? "center" : "start" });
-      var last = -1, still = 0, tries = 0;
-      var t = setInterval(function () {                      // wait until the scrolling has stopped
-        still = scrollY === last ? still + 1 : 0; last = scrollY;
-        if (still < 3 && ++tries < 60) return;
-        clearInterval(t);
-        document.querySelectorAll(".dl-card.glow").forEach(function (c) { c.classList.remove("glow"); });
-        void card.offsetWidth; card.classList.add("glow");
-        card.querySelector(".btn").focus({ preventScroll: true });
-        setTimeout(function () { card.classList.remove("glow"); }, 1100);
-      }, 50);
-    });
+    a.addEventListener("click", function (e) { e.preventDefault(); var c = $(a.hash.slice(1)); goGlow(c, $("downloads"), c.querySelector(".btn")); });
+  });
+  // downloading opens the steps, where the third one is getting a key
+  document.querySelectorAll(".dl-card a[download]").forEach(function (a) {
+    a.addEventListener("click", function () { var c = a.closest(".dl-card"); c.querySelector("details").open = true; track("download", { product: c.id.slice(3) }); });
   });
 
-  /* ---------- waitlist ---------- */
-  var picked = [];
-  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  function buildChecks() {
-    var box = $("device-checks"); box.innerHTML = "";
-    T().wait.devices.forEach(function (dv) {
-      var on = picked.indexOf(dv[2]) > -1;
-      var l = h("label", "check" + (on ? " on" : ""));
-      l.innerHTML = '<input type="checkbox" value="' + dv[2] + '"' + (on ? " checked" : "") + ">" + logo(dv[3]) + '<span class="ck-t"><span>' + esc(dv[0]) + "</span><small>" + esc(dv[1]) + "</small></span>";
-      l.querySelector("input").addEventListener("change", function (e) {
-        var v = e.target.value, i = picked.indexOf(v);
-        if (i > -1) picked.splice(i, 1); else picked.push(v);
-        l.classList.toggle("on", i === -1); showErr("");
-      });
+  /* ---------- the one form: a Kotama key for LyX and Chrome, an update for iPad ---------- */
+  var product = "", EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  // A random number kept in this browser, so only it can show its key again. It says nothing about the person.
+  var browserId = "";
+  function browser() {
+    try { browserId = browserId || localStorage.getItem("pt-browser") || ""; } catch (e) {}
+    if (!browserId) browserId = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (n) { return ("0" + n.toString(16)).slice(-2); }).join("");
+    try { localStorage.setItem("pt-browser", browserId); } catch (e) {}
+    return browserId;
+  }
+  function paintKey() {
+    var k = T().key, box = $("key-opts"); box.innerHTML = "";
+    k.opts.forEach(function (o) {
+      var l = h("label", "check" + (o[0] === product ? " on" : ""));
+      l.innerHTML = '<input type="radio" name="product" value="' + o[0] + '"' + (o[0] === product ? " checked" : "") + ">" + logo(o[3]) + '<span class="ck-t"><span>' + esc(o[1]) + "</span><small>" + esc(o[2]) + "</small></span>";
+      l.querySelector("input").addEventListener("change", function () { setProduct(o[0]); });
       box.appendChild(l);
     });
+    if (!$("k-submit").disabled) $("k-submit").textContent = product === "ipad" ? k.submitIpad : k.submit;
   }
-  function showErr(msg, field) {
-    $("wl-error").textContent = msg;
-    ["wl-name", "wl-email", "wl-phone"].forEach(function (id) { $(id).setAttribute("aria-invalid", String(id === field)); });
+  function setProduct(p) {
+    product = p; keyErr("");
+    $("key-opts").querySelectorAll("input").forEach(function (i) { i.checked = i.value === p; i.parentNode.classList.toggle("on", i.checked); });
+    $("k-submit").textContent = p === "ipad" ? T().key.submitIpad : T().key.submit;
   }
-  $("wl-name").addEventListener("input", function () { showErr(""); });
-  $("wl-email").addEventListener("input", function () { showErr(""); });
-  $("wl-phone").addEventListener("input", function () { showErr(""); });
-
-  $("wait-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var w = T().wait, btn = $("wl-submit");
-    if (btn.disabled) return;
-    var name = $("wl-name").value.trim(), email = $("wl-email").value.trim(), phone = $("wl-phone").value.trim();
-    if (name.length < 2) { showErr(w.badName, "wl-name"); $("wl-name").focus(); return; }
-    if (!EMAIL.test(email)) { showErr(w.badEmail, "wl-email"); $("wl-email").focus(); return; }
-    if ((phone.match(/\d/g) || []).length < 9 || !/^[+\d\s().-]+$/.test(phone)) { showErr(w.badPhone, "wl-phone"); $("wl-phone").focus(); return; }
-    if (!picked.length) { showErr(w.badPlatform); return; }
-    if (!CFG.signupUrl) { showErr(w.notReady); return; }
-    showErr(""); btn.disabled = true; btn.textContent = w.sending;
-    var body = new URLSearchParams({ name: name, email: email, phone: phone, devices: picked.join(", "), lang: lang, website: e.target.website.value || "", page: location.href.split("#")[0] });
-    fetch(CFG.signupUrl, { method: "POST", mode: "no-cors", body: body })
-      .then(function () { done(email); })
-      .catch(function () { showErr(w.fail); })
-      .then(function () { btn.disabled = false; btn.textContent = T().wait.submit; });
+  function keyErr(msg, field) {
+    $("k-error").textContent = msg;
+    ["k-name", "k-email"].forEach(function (id) { $(id).setAttribute("aria-invalid", String(id === field)); });
+    if (field) $(field).focus();
+  }
+  ["k-name", "k-email"].forEach(function (id) { $(id).addEventListener("input", function () { keyErr(""); }); });
+  document.querySelectorAll(".key-go").forEach(function (b) {
+    b.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (keyResult && keyResult[2]) { goGlow($("get-key"), $("get-key")); return; }   // never hide a key that is on screen
+      keyAgain(); if (b.dataset.product) setProduct(b.dataset.product);
+      goGlow($("get-key"), $("get-key"), $("k-name"));
+    });
   });
-  function done(email) {
-    var w = T().wait, area = $("wait-area"), form = $("wait-form");
-    form.hidden = true;
-    var d = h("div", "done");
+  $("key-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var k = T().key, btn = $("k-submit"), name = $("k-name").value.trim(), email = $("k-email").value.trim();
+    if (btn.disabled) return;
+    if (!product) { keyErr(k.badPick); return; }
+    if (name.length < 2) { keyErr(T().form.badName, "k-name"); return; }
+    if (!EMAIL.test(email)) { keyErr(T().form.badEmail, "k-email"); return; }
+    if (!CFG.signupUrl) { keyErr(T().form.notReady); return; }
+    keyErr(""); btn.disabled = true; btn.textContent = k.sending;
+    fetch(CFG.signupUrl, { method: "POST", body: new URLSearchParams({ action: "key", name: name, email: email, product: product, lang: lang, browser: product === "ipad" ? "" : browser() }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (["waiting", "taken", "ipad"].indexOf(r.status) < 0 && !(r.status === "sent" && r.key)) { keyErr(r.status === "bad" ? T().form.badEmail : T().key.fail); return; }
+        track("key_request", { product: product, result: r.status }); keyDone(r.status, email, r.key);
+      })
+      .catch(function () { keyErr(T().key.fail); })
+      .then(function () { btn.disabled = false; paintKey(); });
+  });
+  var keyResult = null;
+  function keyDone(status, email, secret) {
+    keyResult = [status, email, secret];
+    var k = T().key, old = $("key-area").querySelector(".done"), d = h("div", "done"), key = secret ? "key" : { waiting: "wait", taken: "taken", ipad: "ipad" }[status];
+    if (old) old.remove();
     d.tabIndex = -1; d.setAttribute("role", "status");
-    var parts = w.confirm.split("{e}");
-    d.innerHTML = '<span class="tick">✓</span><h3>' + esc(w.done) + "</h3><p>" + esc(parts[0]) + '<bdi dir="ltr">' + esc(email) + "</bdi>" + esc(parts[1] || "") + '</p><button type="button" class="link">' + esc(w.again) + "</button>";
-    d.querySelector("button").onclick = function () { d.remove(); form.reset(); picked = []; buildChecks(); form.hidden = false; };
-    area.appendChild(d); d.focus({ preventScroll: true });
+    d.innerHTML = (secret || key === "ipad" ? '<span class="tick">✓</span>' : "") + "<h3>" + esc(k[key + "T"]) + "</h3>" + (secret
+      ? '<p class="key-save">' + esc(k.save) + '</p><code class="key-code" dir="ltr">' + esc(secret) + '</code><button type="button" class="btn btn-primary key-copy">' + esc(k.copy) + "</button><p>" + esc(k.next) + "</p>"
+      : "<p>" + esc(k[key]).replace("{e}", '<bdi dir="ltr">' + esc(email).replace(/\$/g, "$$$$") + "</bdi>") + "</p>") +
+      '<button type="button" class="link">' + esc(status === "waiting" ? k.retry : k.again) + "</button>";
+    if (secret) d.querySelector(".key-copy").onclick = function () {
+      var b = this, r = document.createRange(); r.selectNodeContents(d.querySelector(".key-code"));
+      getSelection().removeAllRanges(); getSelection().addRange(r);          // selected too, in case copying is blocked
+      if (navigator.clipboard) navigator.clipboard.writeText(secret).then(function () { b.textContent = T().key.copied; }, function () {});
+    };
+    d.querySelector(".link").onclick = function () { keyAgain(); if (status !== "waiting") $("k-email").value = ""; $("k-email").focus(); };
+    $("key-form").hidden = true; $("key-area").appendChild(d); d.focus({ preventScroll: true });
+  }
+  function keyAgain() {
+    var d = $("key-area").querySelector(".done"); if (d) d.remove();
+    keyResult = null; $("key-form").hidden = false;
   }
 
   /* ---------- language switch ---------- */
-  function renderAll() { paintLogos(); applyText(); window.renderDemo(T().demo.app); paintBars(); buildChecks(); }
+  function renderAll() { paintLogos(); applyText(); window.renderDemo(T().demo.app); paintBars(); paintKey(); if (keyResult) keyDone(keyResult[0], keyResult[1], keyResult[2]); }
   document.querySelectorAll(".lang button").forEach(function (b) {
     b.addEventListener("click", function () {
       if (b.dataset.lang === lang) return;
