@@ -93,6 +93,25 @@
     $("parabola").setAttribute("d", p);
   })();
 
+  /* ---------- Download buttons in the platform cards: scroll down, then the matching download glows ---------- */
+  document.querySelectorAll(".plat-get").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var card = $(a.hash.slice(1)), stacked = matchMedia("(max-width:767px)").matches;
+      (stacked ? card : $("downloads")).scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: stacked ? "center" : "start" });
+      var last = -1, still = 0, tries = 0;
+      var t = setInterval(function () {                      // wait until the scrolling has stopped
+        still = scrollY === last ? still + 1 : 0; last = scrollY;
+        if (still < 3 && ++tries < 60) return;
+        clearInterval(t);
+        document.querySelectorAll(".dl-card.glow").forEach(function (c) { c.classList.remove("glow"); });
+        void card.offsetWidth; card.classList.add("glow");
+        card.querySelector(".btn").focus({ preventScroll: true });
+        setTimeout(function () { card.classList.remove("glow"); }, 1100);
+      }, 50);
+    });
+  });
+
   /* ---------- waitlist ---------- */
   var picked = [];
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

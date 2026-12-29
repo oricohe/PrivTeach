@@ -145,13 +145,13 @@
       <div class="wrap">
         <h2 class="display h-section center narrow" data-i18n="platforms.title"></h2>
         <p class="lede center dim" data-i18n="platforms.sub"></p>
-        <p class="center plat-dl"><a href="#downloads" class="btn btn-primary" data-i18n="platforms.dl"></a></p>
         <div class="carousel">
         <div class="plat-grid" id="plat-track" tabindex="0" data-i18n-aria="platforms.title">
           <article class="plat">
             <div class="plat-top"><span data-logo="lyx" class="big"></span><span class="badge on" data-i18n="platforms.now"></span></div>
             <h3 data-i18n="platforms.lyx.t"></h3>
             <p data-i18n="platforms.lyx.d"></p>
+            <a href="#dl-lyx" class="btn btn-primary plat-get" data-i18n="platforms.dl"></a>
             <div class="device laptop" role="img" data-i18n-aria="platforms.lyxAlt">
               <div class="screen">
                 <div class="app-win lyx" dir="ltr">
@@ -172,6 +172,7 @@
             <div class="plat-top"><span data-logo="overleaf" class="big"></span><span data-logo="typst" class="big"></span><span class="badge on" data-i18n="platforms.now"></span></div>
             <h3 data-i18n="platforms.overleaf.t"></h3>
             <p data-i18n="platforms.overleaf.d"></p>
+            <a href="#dl-chrome" class="btn btn-primary plat-get" data-i18n="platforms.dl"></a>
             <div class="device browser" role="img" data-i18n-aria="platforms.overleafAlt">
               <div class="chrome-bar"><span class="lights"><i></i><i></i><i></i></span><span class="tab">Overleaf · Lab report</span><span class="tab tab-off">Typst</span></div>
               <div class="ol" dir="ltr">
@@ -208,7 +209,7 @@
       <div class="wrap">
         <h2 class="display h-section center" data-i18n="downloads.title"></h2>
         <div class="dl-grid">
-          <article class="frame dl-card">
+          <article class="frame dl-card" id="dl-lyx">
             <span data-logo="lyx" class="big"></span>
             <h3 data-i18n="downloads.lyx.t"></h3>
             <p class="muted" data-i18n="downloads.lyx.d"></p>
@@ -223,7 +224,7 @@
               </ol>
             </details>
           </article>
-          <article class="frame dl-card">
+          <article class="frame dl-card" id="dl-chrome">
             <span class="lg-pair"><span data-logo="overleaf" class="big"></span><span data-logo="typst" class="big"></span></span>
             <h3 data-i18n="downloads.chrome.t"></h3>
             <p class="muted" data-i18n="downloads.chrome.d"></p>

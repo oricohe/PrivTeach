@@ -166,8 +166,16 @@ html[dir=rtl] [data-device=ipad] #pt-lines [dir=auto]::after{direction:ltr}
 .product-shot{display:block;width:100%;max-width:980px;height:auto;margin:44px auto 0}
 html[lang=he] .product-shot[data-lang-only=en],html:not([lang=he]) .product-shot[data-lang-only=he]{display:none}
 
-/* ---------- platforms: Downloads button and the Typst tab ---------- */
-.plat-dl{margin:24px 0 40px}
+/* ---------- platforms: Download buttons and the Typst tab ---------- */
+.plat-get{align-self:flex-start;margin-top:20px}
+.dl-card.glow{animation:dl-glow 1.1s ease-in-out}
+@keyframes dl-glow{0%,100%{box-shadow:var(--shadow)}25%,70%{box-shadow:0 0 0 4px var(--accent),0 0 44px 10px rgba(0,113,227,.5)}}
+@media (prefers-reduced-motion:reduce){.dl-card.glow{animation:none;box-shadow:0 0 0 4px var(--accent)}}
 .chrome-bar .tab-off{background:none;opacity:.6;box-shadow:none}
 @media (max-width:767px){[data-device=ipad] #pt-lines .pt-row:last-child>span::after{display:none}}
 .lg-typst{background:#239dad;color:#fff}
+
+/* waitlist: LyX on its own row, so Overleaf and Typst sit side by side */
+.checks .check:first-child{grid-column:1/-1}
+/* .display resets the margins that center a narrow heading */
+.display.narrow{margin-inline:auto}
