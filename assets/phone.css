@@ -24,8 +24,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .demo-ex button{font-size:15px;min-height:56px}
   .demo-ex small{font-size:12px}
   .demo-now p{min-height:2.9em}
-  #demo-screen,[data-device=ipad]{height:540px!important}
-  #pt-messages{height:250px}
+  /* true device shapes: the whole screen is scaled down, like a real device seen from further away */
+  #demo-screen{height:auto!important;aspect-ratio:15/14;zoom:.75;width:100%;max-width:600px;align-self:start;justify-self:center}
+  #demo-screen[data-device=ipad]{aspect-ratio:3/4;zoom:.8;max-width:540px;border-width:11px!important;border-radius:32px!important}
+  #demo-screen:not([data-device=ipad]) :is(#pt-quote,#pt-drawer:not([hidden])~#pt-dock){display:none}
+  #demo-screen .pt-page{padding-top:14px}
+  #demo-screen:not([data-device=ipad]) #pt-toast{width:420px}
+  #pt-messages{height:240px}
+  [data-device=ipad] #pt-messages{height:270px}
+  #pt-input{font-size:21px;padding-block:5px} /* 16px on screen, so iPhones do not zoom in */
+  #pt-input::placeholder{font-size:15px}
   .pt-lyx-tools{display:none}
   #pt-levels .pt-face{font-size:15px;padding-block:11px}
   #pt-levelHint{font-size:14px;min-height:0}
@@ -39,20 +47,19 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .plat{padding:20px}
   .plat h3{font-size:24px}
   .plat>.device{margin-top:0}
-  .plat>.laptop,.plat>.browser{flex:1;display:flex;flex-direction:column}
   .plat>p{margin-bottom:20px}
   .plat>.plat-get{margin:0 0 22px}
-  .laptop .screen{aspect-ratio:auto;flex:1;min-height:290px;margin:0 2%}
-  .app-win{inset:10px;font-size:14px}
-  .lyx-menu{gap:14px;padding:8px 12px}.lyx-menu span:last-child{display:none}
-  .laptop .dev-hint{position:absolute;inset:auto 18px 18px;top:auto;margin:0;font-size:15px}
-  .ol{flex:1;grid-template-columns:1fr;aspect-ratio:auto;font-size:13px}
-  .ol-src{display:none}
-  .ol-pdf{padding:12px 12px 0}
-  .pdf-page{height:auto}
-  .browser .dev-hint{font-size:15px;width:auto;box-shadow:0 4px 16px rgba(0,0,0,.12)}
-  .chrome-bar .tab{font-size:13px;white-space:nowrap;padding-inline:10px}.chrome-bar{gap:6px}
-  .ipad-q{font-size:13px;padding:12px}
-  .ipad-screen{aspect-ratio:auto;height:250px;grid-template-columns:42% 1fr}
+  .plat>.device{margin-block:auto}
+  .laptop .screen{margin:0 4%}
+  .laptop .base{height:10px}
+  .app-win{inset:6% 22% 6% 3%;font-size:9px}
+  .lyx-menu{gap:8px;padding:4px 8px}
+  .dev-hint,.browser .dev-hint{position:absolute;margin:0;padding:8px;gap:6px;border-radius:10px;font-size:11px;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+  .laptop .dev-hint{inset:auto 3% 8% auto;width:46%}
+  .browser .dev-hint{inset:auto 4% 5% auto;width:56%}
+  .chrome-bar{gap:6px}.chrome-bar .tab{font-size:11px;white-space:nowrap;padding:5px 9px}
+  .ol{font-size:8px}.ol-src{padding:10px}.ol-pdf{padding:8px 8px 0}.pdf-page{padding:9px}
+  .ipad-q{font-size:10px;padding:10px}.ipad-q p{font-size:10px!important;line-height:1.4!important;margin:0 0 8px}
+  .ipad-eq{font-size:14px}
   html[dir=rtl] .car-btn{transform:none}
 }
