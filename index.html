@@ -12,13 +12,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" />
   <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/katex/katex.min.css" />
+  <link rel="stylesheet" href="assets/demo.css" />
 </head>
 <body>
   <header class="topbar">
     <nav class="wrap nav">
       <a href="#overview" class="logo" aria-label="PrivTeach"><span class="mark"><span></span></span><span dir="ltr"><b>Priv</b>Teach</span></a>
       <ul class="nav-links">
-        <li><a href="#why" data-i18n="nav.why"></a></li>
         <li><a href="#demo" data-i18n="nav.demo"></a></li>
         <li><a href="#how" data-i18n="nav.how"></a></li>
         <li><a href="#platforms" data-i18n="nav.platforms"></a></li>
@@ -41,7 +42,7 @@
         <h1 class="display h-hero" data-i18n="hero.title"></h1>
         <p class="lede" data-i18n="hero.sub"></p>
         <div class="cta-row">
-          <a href="#why" class="btn btn-primary" data-i18n="hero.primary"></a>
+          <a href="#demo" class="btn btn-primary" data-i18n="hero.primary"></a>
           <a href="#waitlist" class="btn btn-quiet" data-i18n="hero.secondary"></a>
         </div>
         <ul class="avail-strip">
@@ -50,48 +51,6 @@
           <li class="soon"><span class="dot soon"></span><span data-i18n="avail.ipad"></span><span class="soon-pill" data-i18n="platforms.soon"></span></li>
         </ul>
       </div>
-      <div class="wrap">
-        <div class="hero-shot" role="img" data-i18n-aria="hero.alt">
-          <div class="frame">
-            <div class="winbar"><span class="lights"><i></i><i></i><i></i></span><span class="wintitle" data-i18n="hero.doc"></span><span></span></div>
-            <div class="hero-grid">
-              <div class="hero-q">
-                <div class="sheet" data-i18n="hero.sheet"></div>
-                <p data-i18n-fmt="hero.q"></p>
-                <ol class="parts" id="hero-parts"></ol>
-              </div>
-              <div class="paper hero-paper">
-                <div class="hand-lines" dir="ltr" id="hero-lines"></div>
-              </div>
-            </div>
-          </div>
-          <div class="glass hero-hint"><span class="mark live"><span></span></span><span data-i18n-fmt="hero.hint"></span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- WHY -->
-    <section id="why" class="section why">
-      <div class="wrap">
-        <h2 class="display h-section center narrow-wide" data-i18n="why.title"></h2>
-        <p class="lede center" data-i18n="why.sub"></p>
-
-        <div class="surface-switch" role="group" data-i18n-aria="why.pick">
-          <button type="button" data-surface="lyx"><span data-logo="lyx"></span><span data-i18n="why.s.lyx"></span></button>
-          <button type="button" data-surface="overleaf"><span data-logo="overleaf"></span><span data-i18n="why.s.overleaf"></span></button>
-          <button type="button" data-surface="ipad"><span class="lg-pair"><span data-logo="goodnotes"></span><span data-logo="notability"></span></span><span data-i18n="why.s.ipad"></span> <small class="soon-tag" data-i18n="platforms.soon"></small></button>
-        </div>
-
-        <div class="player" id="why-player">
-          <div class="surface stage" id="why-stage" aria-live="off"></div>
-          <div class="cap" id="why-cap" aria-live="polite"></div>
-          <div class="pctrl">
-            <button type="button" class="pbtn" id="why-play" data-i18n-aria="why.pause">❚❚</button>
-            <button type="button" class="pseg" data-scene="0"><span class="pfill"></span><span class="plabel" data-i18n="why.one.t"></span></button>
-            <button type="button" class="pseg" data-scene="1"><span class="pfill"></span><span class="plabel" data-i18n="why.two.t"></span></button>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- DEMO -->
@@ -99,35 +58,55 @@
       <div class="wrap">
         <h2 class="display h-section" data-i18n="demo.title"></h2>
         <p class="demo-line" data-i18n="demo.line"></p>
-        <div class="demo-grid">
-          <div class="demo-controls">
-            <fieldset>
-              <legend class="sr" data-i18n="demo.dial"></legend>
-              <div class="dial-row">
-                <div class="dial" id="dial" aria-hidden="true"><div class="knob"><i class="needle" id="needle"></i></div></div>
-                <div class="opts" id="mode-opts"></div>
+        <div class="demo-wrap">
+          <div class="demo-side">
+            <div class="demo-ex" role="group" data-i18n-aria="demo.app.pick">
+              <button type="button" id="pt-ex-mistake" data-i18n="demo.app.examples.mistake"></button>
+              <button type="button" id="pt-ex-stuck" data-i18n="demo.app.examples.stuck"></button>
+              <button type="button" id="pt-ex-good" data-i18n="demo.app.examples.good"></button>
+            </div>
+            <div class="pt-app" id="pt-card">
+              <h3 id="pt-when" data-i18n="demo.app.when"></h3>
+              <div id="pt-levels" role="radiogroup" aria-labelledby="pt-when">
+                <label><input type="radio" name="level" value="instant" checked><span class="pt-face" id="pt-face-instant"></span></label>
+                <label><input type="radio" name="level" value="delayed"><span class="pt-face" id="pt-face-delayed"></span></label>
+                <label><input type="radio" name="level" value="end"><span class="pt-face" id="pt-face-end"></span></label>
               </div>
-            </fieldset>
-            <fieldset>
-              <legend class="sr" data-i18n="demo.scenario"></legend>
-              <div class="opts" id="scenario-opts"></div>
-            </fieldset>
+              <p id="pt-levelHint"></p>
+            </div>
+            <div class="demo-now">
+              <p id="pt-status"></p>
+              <div class="btns">
+                <button type="button" class="btn btn-small" id="pt-fix" hidden></button>
+                <button type="button" class="link" id="pt-replay">↺ <span data-i18n="demo.app.replay"></span></button>
+              </div>
+            </div>
           </div>
-          <div class="frame demo-frame" role="group" data-i18n-aria="demo.workspace">
-            <div class="winbar"><span class="lights"><i></i><i></i><i></i></span><span class="wintitle" id="demo-doc"></span><span></span></div>
-            <div class="demo-q"><p id="demo-q"></p>
-              <svg class="roof" viewBox="0 0 120 92" aria-hidden="true" dir="ltr"><path d="M4 88H116" stroke="#1d1d1f" stroke-width="1.5"/><path d="M14 88V46H50V88" fill="#e8e8ed" stroke="#1d1d1f" stroke-width="1.5"/><path d="M22 56h7v8h-7zM35 56h7v8h-7zM22 71h7v8h-7zM35 71h7v8h-7z" fill="#fff"/><path d="M46 42C58 -6 78 -6 92 84" fill="none" stroke="#86868b" stroke-width="1.5" stroke-dasharray="3 4"/><circle cx="46" cy="40" r="5" fill="#0071e3"/></svg>
-            </div>
-            <div class="paper demo-paper">
-              <div class="hand-lines numbered" dir="ltr" id="demo-lines"></div>
-              <div id="demo-overlay"></div>
-            </div>
-            <div class="demo-status">
-              <div class="status-text"><div class="status-main" id="status-main" aria-live="polite"></div><div id="status-why" hidden></div></div>
-              <div class="status-btns">
-                <button type="button" class="link" id="reopen" hidden data-i18n="demo.reopen"></button>
-                <button type="button" class="link" id="replay">↺ <span data-i18n="demo.replay"></span></button>
+          <div id="demo-screen" role="group" data-i18n-aria="demo.app.screen">
+            <div class="pt-doc">
+              <div class="pt-docbar" data-i18n="demo.app.doc"></div>
+              <div class="pt-page">
+                <h4 data-i18n="demo.app.qTitle"></h4>
+                <p id="pt-q"></p>
+                <div dir="ltr" id="pt-lines"></div>
               </div>
+            </div>
+            <div class="pt-app" id="pt-all">
+              <div id="pt-toast" role="status" hidden>
+                <header><span id="pt-badge"></span><span id="pt-title" dir="auto"></span><button type="button" class="pt-x" id="pt-close" data-i18n-aria="demo.app.close">×</button></header>
+                <div id="pt-body" dir="auto"></div>
+                <div id="pt-quote" hidden><small data-i18n="demo.app.yourLine"></small><div id="pt-line" dir="auto"></div></div>
+                <div id="pt-actions"><button type="button" id="pt-yes"></button><button type="button" id="pt-no"></button></div>
+              </div>
+              <div id="pt-drawer" hidden>
+                <header><svg viewBox="0 0 20 32" aria-hidden="true"><rect x="1" y="1" width="18" height="30" rx="9" fill="#0071e3"/><circle cx="10" cy="16" r="4" fill="#fff"/></svg><div><span dir="ltr">PrivTeach Tutor</span><span id="pt-sub"></span></div>
+                  <button type="button" class="pt-x" id="pt-gear" data-i18n-aria="demo.app.settings">⚙</button>
+                  <button type="button" class="pt-x" id="pt-fold" data-i18n-aria="demo.app.minimize">×</button></header>
+                <div id="pt-chips"><button type="button" id="pt-hint" data-i18n="demo.app.giveHint"></button><button type="button" id="pt-clearer" data-i18n="demo.app.clearer" hidden></button><button type="button" id="pt-recheck"></button></div>
+                <div id="pt-messages" aria-live="polite"></div>
+                <form id="pt-form"><input id="pt-input" autocomplete="off" data-i18n-ph="demo.app.placeholder" data-i18n-aria="demo.app.placeholder"><button id="pt-send" data-i18n="demo.app.send"></button></form>
+              </div>
+              <div id="pt-dock"><button type="button" id="pt-done"></button><button type="button" id="pt-fab"><svg viewBox="0 0 20 32" aria-hidden="true"><rect x="1" y="1" width="18" height="30" rx="9"/><circle cx="10" cy="16" r="4" fill="#fff"/></svg>PrivTeach<span id="pt-unread" hidden></span></button></div>
             </div>
           </div>
         </div>
@@ -296,6 +275,8 @@
 
   <script src="assets/config.js"></script>
   <script src="assets/i18n.js"></script>
+  <script src="assets/katex/katex.min.js"></script>
+  <script src="assets/demo.js"></script>
   <script src="assets/app.js"></script>
 
 </body>

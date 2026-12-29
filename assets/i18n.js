@@ -1,86 +1,139 @@
 /* PrivTeach site copy. Inline math goes between backticks; ^{..} is superscript. */
 window.I18N = {
   en: {
-    nav: { overview: "Overview", why: "Why PrivTeach", how: "How it works", demo: "Live demo", platforms: "Platforms", downloads: "Downloads", join: "Join the waitlist", lang: "Language" },
+    nav: { overview: "Overview", how: "How it works", demo: "Live demo", platforms: "Platforms", downloads: "Downloads", join: "Join the waitlist", lang: "Language" },
     hero: {
       title: "Your private tutor, quietly by your side.",
       sub: "PrivTeach follows your work as you study. It notices when you hesitate or take a wrong turn, and steps in only as much as you allow.",
-      primary: "See why it helps", secondary: "Join Early Access",
-      alt: "A student’s workspace. The problem is on one side, handwritten work with a factoring slip is on the other, and PrivTeach offers a one-line hint at the edge.",
-      doc: "Calculus 1, problem set 6", sheet: "Problem 3",
-      q: "Find the extreme points of `f(x) = x^{3} − 6x^{2} + 9x`.",
-      parts: ["Differentiate `f`.", "Solve `f'(x) = 0`.", "Classify each point."],
-      hint: "Do the brackets give back `−4x`?"
+      primary: "Try the demo", secondary: "Join Early Access"
     },
     avail: { lyx: "Available now: LyX on Windows", overleaf: "Available now: Overleaf in Chrome", ipad: "iPad: GoodNotes and Notability" },
-    why: {
-      title: "An AI that hands you the answer teaches you nothing.",
-      sub: "Watch it for half a minute. Switch apps any time.",
-      pause: "Pause", play: "Play", bot: "Gemini", botSub: "Another AI chatbot", nothing: "You learned nothing", ptTag: "Your next hint", alone: "Working alone",
-      cap: [
-        ["", "You’re stuck on the next step."],
-        ["x", "Gemini hands you the whole answer. You copy it and learn nothing."],
-        ["v", "PrivTeach gives you one hint instead."],
-        ["v", "You find the next step yourself."],
-        ["", "You work through the algebra."],
-        ["x", "One sign flipped on line 2, so every line after it is wrong."],
-        ["v", "PrivTeach points at line 2 right away."],
-        ["v", "Fixed before you build on it."]
-      ],
-      pick: "Where you study",
-      s: { lyx: "LyX · Windows", overleaf: "Overleaf · Chrome", ipad: "iPad · GoodNotes / Notability" },
-      one: {
-        t: "Stuck on homework",
-        d: "You’ve started the integral and don’t know what comes next.",
-        badLabel: "Pasting it into a chatbot",
-        paste: "Solve `∫ x e^{2x} dx`",
-        botHead: "Here’s the full solution:",
-        badResult: "You copy the answer. Tomorrow’s exam looks just as hard.",
-        goodLabel: "With PrivTeach",
-        hint: "You have `u`, `du` and `dv`. What’s still missing?",
-        goodResult: "You get one hint and find the next step yourself."
-      },
-      two: {
-        t: "A slip on line 2",
-        d: "One sign flips on line 2. Everything you write after it is built on that slip.",
-        badLabel: "Working alone",
-        note: "Lines 3 and 4 are wrong because of line 2. You find out only at the end.",
-        badResult: "Ten minutes of work to throw away.",
-        goodLabel: "With PrivTeach",
-        hint: "Look at line 2 again. Which way does gravity point on your axis?",
-        goodResult: "PrivTeach points at the line where it happened, before you build on it."
-      },
-      ipadRibbon: "Preview: coming soon"
-    },
     demo: {
       title: "Try the hint levels.",
-      line: "Three levels. Switch between them and see how PrivTeach reacts.",
-      sub: "Set how much help you want, then pick a study moment. The session is scripted to show how each setting behaves.",
-      dial: "How much should PrivTeach step in?", scenario: "What happens while you study?",
-      modes: { silent: { name: "Silent Observer", text: "Critical errors and long stalls only" }, balanced: { name: "Balanced Guide", text: "A gentle nudge on wrong turns" }, active: { name: "Active Coach", text: "Check-ins at every step" } },
-      scenarios: { wrong: { name: "Wrong direction", text: "A sign flips halfway through" }, stalled: { name: "Stalled for 90 seconds", text: "The page stops moving" }, track: { name: "On the right track", text: "Every line holds up" } },
-      ball: { doc: "Physics 1, kinematics", q: "A ball is thrown straight up at `20 m/s` from a `15 m` roof. When does it hit the ground? Use `g = 10 m/s^{2}`, with up as positive." },
-      integral: { doc: "Calculus 2, integration", q: "Evaluate the integral `∫ x e^{2x} dx` using integration by parts." },
-      status: { writing: "Writing", idle: "Idle", wrong: "Sign mismatch noticed in line 2", track: "Nothing to flag", dismissed: "Dismissed. Quiet until the next signal." },
-      why: {
-        wrong: { silent: "Silent Observer waits until the final answer is impossible.", balanced: "Balanced Guide gives you one more line to catch it yourself.", active: "Active Coach checks in as soon as the line is finished." },
-        stalled: { silent: "Silent Observer waits the full 90 seconds, then only offers.", balanced: "Balanced Guide asks a question after 45 seconds.", active: "Active Coach checks in after 20 seconds." },
-        track: { silent: "Silent Observer leaves the screen completely clear.", balanced: "Balanced Guide rests at the edge and says nothing.", active: "Active Coach confirms the line with a small tick." }
-      },
-      hints: {
-        wrong: {
-          silent: ["Both times are negative. Can the ball land before it’s thrown?", "A sign changed between line 1 and line 2.", "Which way does gravity act on your axis?"],
-          balanced: ["Look at line 2 again. Which way does gravity point on your axis?", "You took up as positive. What sign should the `t^{2}` term carry?", "Line 1 has the right sign. What changed when the numbers went in?"],
-          active: ["Before line 3: do the signs in line 2 match line 1?", "The first two terms match. Look at the gravity term.", "Gravity pulls down, and up is positive. What does that do to `5t^{2}`?"]
+      line: "Three examples in the app’s own window. They play by themselves, and every button works. The writing and the answers are scripted.",
+      app: {
+        when: "When to show a hint",
+        levels: {
+          instant: [
+            "Instant",
+            "The hint pops up as soon as a mistake is found."
+          ],
+          delayed: [
+            "Gives time",
+            "First you get time to find the mistake yourself, and only then a hint pops up."
+          ],
+          end: [
+            "At the end",
+            "The hint waits until you move to another question or press “Done”."
+          ]
         },
-        stalled: {
-          silent: ["Want a hint? No rush.", "You have `u`, `du` and `dv`. What’s still missing?", "To get `v`, integrate `e^{2x}`. What does the 2 do?"],
-          balanced: ["You have `u`, `du` and `dv`. Which piece is missing?", "To get `v`, integrate `e^{2x}`. What does the 2 do?", "Differentiate `e^{2x}` and compare. Which factor needs to cancel?"],
-          active: ["Good split. Next is `v`. How would you integrate `e^{2x}`?", "Differentiate `e^{2x}`. Which extra factor shows up?", "`v` needs a constant in front that cancels that factor. Which one?"]
+        screen: "Demo: a document with PrivTeach on top",
+        doc: "Homework 6",
+        qTitle: "Question 1",
+        status: {
+          writing: "The student is writing.",
+          shownLater: "Here’s the hint for line 2. Try its buttons, or fix the line.",
+          shown: "Line 2 is caught right away. Try the hint’s buttons, or fix the line.",
+          time: "There’s a mistake on line 2. {n} seconds left to find it alone (sped up here).",
+          quiet: "There’s a mistake on line 2, and PrivTeach stays quiet.",
+          waits: "The hint is waiting. Press “Done” at the bottom of the document.",
+          fixed: "Finished. “Done” checks the solution.",
+          idle: "The pen stopped. Idle {t}",
+          offer: "PrivTeach noticed the pause and offers a hint.",
+          hinted: "A question, not the solution. Ask for another hint, or continue.",
+          pressed: "The student pressed “Done”.",
+          quietGood: "Every line is right, so PrivTeach stays quiet. “Done” checks it.",
+          exerciseDone: "✓ Exercise complete",
+          proofDone: "✓ Proof complete"
+        },
+        fix: "Fix line 2",
+        replay: "Replay",
+        badge: {
+          mistake: "Hint",
+          ok: "Great",
+          idle: "Help"
+        },
+        lineNo: "Line 2",
+        yourLine: "Your line",
+        hintText: "What’s the last term when you expand $(x - 3)^2$?",
+        inChat: "Ask in chat",
+        clearer: "Clearer hint",
+        close: "Close",
+        settings: "Settings",
+        minimize: "Minimize",
+        done: "Done",
+        recheck: "Done (check)",
+        checking: "Checking…",
+        giveHint: "Give me a hint",
+        send: "Send",
+        placeholder: "Ask about your solution…",
+        empty: "You can ask about the solution you wrote, or get a hint for the next step.",
+        you: "You",
+        thinking: "Thinking…",
+        stuck: "I’m stuck. Give me a small hint for the next step, without solving it.",
+        clearerAnswer: "Write it as $(x - 3)(x - 3)$ and look only at the two numbers. What is $(-3)\\cdot(-3)$, and which sign does it have?",
+        stuckWrong: "Before the next step, go back to line 2. What’s the last term when you expand $(x - 3)^2$?",
+        stuckStart: "Expand the square first. Which three terms do you get?",
+        stuckNext: "Collect the numbers, then divide everything by the common factor. What’s left?",
+        stuckDone: "Put each $x$ back into line 1. Do you get $0$?",
+        scripted: "The answers in this demo are written in advance. In the app, the tutor answers your question based on what you wrote.",
+        checked: "Check complete",
+        good: "Looks good! I didn’t find a mistake.",
+        notYet: "Not yet",
+        nothing: "There’s no solution to check yet. Write something and try again.",
+        pick: "Pick an example",
+        examples: {
+          mistake: "An early mistake",
+          stuck: "Stuck on a proof",
+          good: "All correct"
+        },
+        questions: {
+          stuck: "Prove that every eigenvalue of a real symmetric matrix is real.",
+          mistake: "Solve $2(x - 3)^2 - 8 = 0$.",
+          good: "Find the inverse of $A = \\begin{pmatrix} 2 & 1 \\\\ 5 & 3 \\end{pmatrix}$ and check your answer."
+        },
+        yes: "Yes",
+        no: "No",
+        needHelp: "Need help?",
+        offer: "Stuck? Want a hint?",
+        goOn: "Continue the proof",
+        proofHints: [
+          "You have $Av = \\lambda v$. What happens if you take the conjugate transpose of both sides?",
+          "$A$ is real and symmetric, so its conjugate transpose is $A$. So what is $\\bar{v}^{T}A$?"
+        ],
+        stuckGood: "You’re on the right track. Which part of the question is still open?",
+        work: {
+          wrong: [
+            "$2(x - 3)^2 - 8 = 0$",
+            "$2(x^2 - 6x - 9) - 8 = 0$",
+            "$2x^2 - 12x - 26 = 0$",
+            "$x^2 - 6x - 13 = 0$"
+          ],
+          right: [
+            "$2(x - 3)^2 - 8 = 0$",
+            "$2(x^2 - 6x + 9) - 8 = 0$",
+            "$2x^2 - 12x + 10 = 0$",
+            "$x^2 - 6x + 5 = 0$",
+            "$(x - 1)(x - 5) = 0$",
+            "$x = 1$ or $x = 5$"
+          ],
+          stuck: [
+            "Let $Av = \\lambda v$, $v \\neq 0$.",
+            "Then"
+          ],
+          proof: [
+            "Let $Av = \\lambda v$, $v \\neq 0$.",
+            "Then $\\bar{v}^{T}A = \\bar{\\lambda}\\bar{v}^{T}$",
+            "$\\bar{v}^{T}Av = \\lambda \\bar{v}^{T}v = \\bar{\\lambda}\\bar{v}^{T}v$",
+            "$(\\lambda - \\bar{\\lambda})\\lVert v\\rVert^2 = 0 \\;\\Rightarrow\\; \\lambda = \\bar{\\lambda}\\;\\;\\blacksquare$"
+          ],
+          good: [
+            "$\\det A = 2\\cdot 3 - 1\\cdot 5 = 1$",
+            "$A^{-1} = \\begin{pmatrix} 3 & -1 \\\\ -5 & 2 \\end{pmatrix}$",
+            "$A\\,A^{-1} = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix} = I$"
+          ]
         }
-      },
-      tick: "Line 4 checks out", first: "Give me a hint", deeper: "Give me a deeper hint",
-      last: "That’s the deepest hint. The next line is yours.", dismiss: "Dismiss", replay: "Replay", reopen: "Show hint again", workspace: "Simulated workspace"
+      }
     },
     bento: {
       title: "Intelligence on your terms.",
@@ -141,86 +194,139 @@ window.I18N = {
   },
 
   he: {
-    nav: { overview: "סקירה", why: "למה PrivTeach", how: "איך זה עובד", demo: "הדגמה חיה", platforms: "פלטפורמות", downloads: "הורדות", join: "לרשימת ההמתנה", lang: "שפה" },
+    nav: { overview: "סקירה", how: "איך זה עובד", demo: "הדגמה חיה", platforms: "פלטפורמות", downloads: "הורדות", join: "לרשימת ההמתנה", lang: "שפה" },
     hero: {
       title: "המורה הפרטי שלך, בשקט לצד המסך.",
       sub: "PrivTeach עוקב אחרי העבודה שלך בזמן הלמידה. הוא מזהה היסוס או פנייה לא נכונה, ומתערב רק במידה שבחרת.",
-      primary: "למה זה עוזר", secondary: "להצטרף לגישה מוקדמת",
-      alt: "סביבת עבודה של סטודנט. בצד אחד התרגיל, בצד השני פתרון בכתב יד עם טעות בפירוק לגורמים, ובשולי המסך רמז של שורה אחת מ-PrivTeach.",
-      doc: "חדו״א 1, גיליון תרגילים 6", sheet: "תרגיל 3",
-      q: "מצאו את נקודות הקיצון של `f(x) = x^{3} − 6x^{2} + 9x`.",
-      parts: ["גזרו את `f`.", "פתרו `f'(x) = 0`.", "סווגו כל נקודה."],
-      hint: "פתיחת הסוגריים מחזירה `−4x`?"
+      primary: "לנסות את ההדגמה", secondary: "להצטרף לגישה מוקדמת"
     },
     avail: { lyx: "זמין עכשיו: LyX ב-Windows", overleaf: "זמין עכשיו: Overleaf ב-Chrome", ipad: "iPad: GoodNotes ו-Notability" },
-    why: {
-      title: "AI שנותן לך את התשובה לא מלמד אותך כלום.",
-      sub: "צפו חצי דקה. אפשר להחליף אפליקציה בכל רגע.",
-      pause: "השהיה", play: "הפעלה", bot: "Gemini", botSub: "צ׳אטבוט AI אחר", nothing: "לא למדת כלום", ptTag: "הרמז הבא שלך", alone: "לבד",
-      cap: [
-        ["", "נתקעת בצעד הבא."],
-        ["x", "Gemini נותן את כל התשובה. מעתיקים ולא לומדים כלום."],
-        ["v", "PrivTeach נותן רק רמז אחד."],
-        ["v", "את הצעד הבא מוצאים לבד."],
-        ["", "פותרים את האלגברה."],
-        ["x", "סימן התהפך בשורה 2, אז כל שורה אחריה שגויה."],
-        ["v", "PrivTeach מצביע על שורה 2 מיד."],
-        ["v", "מתוקן לפני שממשיכים לבנות עליו."]
-      ],
-      pick: "איפה לומדים",
-      s: { lyx: "LyX · Windows", overleaf: "Overleaf · Chrome", ipad: "iPad · GoodNotes / Notability" },
-      one: {
-        t: "תקועים בשיעורי הבית",
-        d: "התחלת את האינטגרל ולא ברור מה הצעד הבא.",
-        badLabel: "להדביק בצ׳אטבוט",
-        paste: "תפתור `∫ x e^{2x} dx`",
-        botHead: "הנה הפתרון המלא:",
-        badResult: "מעתיקים את התשובה. המבחן מחר נראה קשה בדיוק כמו קודם.",
-        goodLabel: "עם PrivTeach",
-        hint: "יש לך `u`, `du` ו-`dv`. מה עוד חסר?",
-        goodResult: "מקבלים רמז אחד ומוצאים את הצעד הבא לבד."
-      },
-      two: {
-        t: "טעות בשורה 2",
-        d: "סימן אחד מתהפך בשורה 2. כל מה שכותבים אחריה נשען על הטעות הזאת.",
-        badLabel: "לבד",
-        note: "שורות 3 ו-4 שגויות בגלל שורה 2. מגלים את זה רק בסוף.",
-        badResult: "עשר דקות של עבודה לפח.",
-        goodLabel: "עם PrivTeach",
-        hint: "כדאי לחזור לשורה 2. לאיזה כיוון מצביעה הכבידה על הציר שלך?",
-        goodResult: "PrivTeach מצביע על השורה שבה זה קרה, לפני שממשיכים לבנות עליה."
-      },
-      ipadRibbon: "תצוגה מקדימה: בקרוב"
-    },
     demo: {
       title: "נסו את רמות הרמז.",
-      line: "שלוש רמות. החליפו ביניהן וראו איך PrivTeach מגיב.",
-      sub: "בוחרים כמה עזרה רוצים, ואז רגע אחד מתוך הלמידה. התרחיש כתוב מראש ומדגים איך כל רמה מתנהגת.",
-      dial: "כמה PrivTeach צריך להתערב?", scenario: "מה קורה בזמן הלמידה?",
-      modes: { silent: { name: "צופה שקט", text: "רק בטעות קריטית או בתקיעה ארוכה" }, balanced: { name: "מנחה מאוזן", text: "דחיפה עדינה בפנייה לא נכונה" }, active: { name: "מאמן צמוד", text: "בדיקה קצרה בכל שלב" } },
-      scenarios: { wrong: { name: "הליכה לכיוון שגוי", text: "סימן מתהפך באמצע הדרך" }, stalled: { name: "תקיעה של 90 שניות", text: "הדף מפסיק להתקדם" }, track: { name: "התקדמות תקינה", text: "כל שורה נכונה" } },
-      ball: { doc: "פיזיקה 1, קינמטיקה", q: "כדור נזרק ישר למעלה במהירות `20 m/s` מגג בגובה `15 m`. מתי הוא פוגע בקרקע? השתמשו ב-`g = 10 m/s^{2}`, כשהכיוון החיובי הוא למעלה." },
-      integral: { doc: "חדו״א 2, אינטגרלים", q: "חשבו את האינטגרל `∫ x e^{2x} dx` בעזרת אינטגרציה בחלקים." },
-      status: { writing: "בכתיבה", idle: "ללא פעילות", wrong: "זוהתה אי-התאמה בסימן בשורה 2", track: "אין על מה להעיר", dismissed: "הרמז נסגר. שקט עד האירוע הבא." },
-      why: {
-        wrong: { silent: "הצופה השקט מחכה עד שהתשובה הסופית בלתי אפשרית.", balanced: "המנחה המאוזן משאיר עוד שורה אחת לגלות את הטעות לבד.", active: "המאמן הצמוד בודק מיד כשהשורה מסתיימת." },
-        stalled: { silent: "הצופה השקט מחכה 90 שניות מלאות, ואז רק מציע.", balanced: "המנחה המאוזן שואל שאלה אחרי 45 שניות.", active: "המאמן הצמוד בודק מה קורה אחרי 20 שניות." },
-        track: { silent: "הצופה השקט משאיר את המסך נקי לגמרי.", balanced: "המנחה המאוזן נח בשולי המסך ולא אומר דבר.", active: "המאמן הצמוד מאשר את השורה בסימון קטן." }
-      },
-      hints: {
-        wrong: {
-          silent: ["שני הזמנים שליליים. הכדור יכול לנחות לפני שנזרק?", "סימן אחד השתנה בין שורה 1 לשורה 2.", "לאיזה כיוון פועלת הכבידה על הציר שלך?"],
-          balanced: ["כדאי לחזור לשורה 2. לאיזה כיוון מצביעה הכבידה על הציר שלך?", "הכיוון החיובי הוא למעלה. איזה סימן צריך להיות לאיבר של `t^{2}`?", "בשורה 1 הסימן נכון. מה השתנה כשהצבת את המספרים?"],
-          active: ["לפני שורה 3: הסימנים בשורה 2 תואמים לשורה 1?", "שני האיברים הראשונים תואמים. כדאי לבדוק את איבר הכבידה.", "הכבידה מושכת למטה, והחיובי הוא למעלה. מה זה עושה ל-`5t^{2}`?"]
+      line: "שלוש דוגמאות בחלון של האפליקציה עצמה. הן רצות לבד, וכל הכפתורים עובדים. הכתיבה והתשובות כתובות מראש.",
+      app: {
+        when: "מתי להראות רמז",
+        levels: {
+          instant: [
+            "מיידי",
+            "הרמז קופץ ברגע שנמצאה טעות."
+          ],
+          delayed: [
+            "נותן זמן",
+            "קודם מקבלים זמן לגלות את הטעות לבד, ורק אז קופץ רמז."
+          ],
+          end: [
+            "בסוף",
+            "הרמז מחכה עד שעוברים לשאלה אחרת או לוחצים על ״סיימתי״."
+          ]
         },
-        stalled: {
-          silent: ["רוצה רמז? אין לחץ.", "יש לך `u`, `du` ו-`dv`. מה עוד חסר?", "כדי למצוא את `v` צריך אינטגרל של `e^{2x}`. מה עושה ה-2?"],
-          balanced: ["יש לך `u`, `du` ו-`dv`. איזה חלק חסר?", "כדי למצוא את `v` צריך אינטגרל של `e^{2x}`. מה עושה ה-2?", "אפשר לגזור את `e^{2x}` ולהשוות. איזה גורם צריך לבטל?"],
-          active: ["חלוקה טובה. עכשיו `v`. איך עושים אינטגרל ל-`e^{2x}`?", "אפשר לגזור את `e^{2x}`. איזה גורם נוסף מופיע?", "לפני `v` חסר קבוע שמבטל את הגורם הזה. איזה?"]
+        screen: "הדגמה: מסמך ומעליו PrivTeach",
+        doc: "תרגיל בית 6",
+        qTitle: "שאלה 1",
+        status: {
+          writing: "הסטודנט כותב.",
+          shownLater: "הנה הרמז לשורה 2. נסו את הכפתורים שלו, או תקנו את השורה.",
+          shown: "שורה 2 נתפסה מיד. נסו את כפתורי הרמז, או תקנו את השורה.",
+          time: "יש טעות בשורה 2. נשארו {n} שניות לגלות אותה לבד (כאן זה מואץ).",
+          quiet: "יש טעות בשורה 2, ו-PrivTeach שותק.",
+          waits: "הרמז מחכה. לחצו על ״סיימתי״ בתחתית המסמך.",
+          fixed: "גמור. ״סיימתי״ בודק את הפתרון.",
+          idle: "העט נעצר. ללא פעילות {t}",
+          offer: "PrivTeach שם לב להפסקה ומציע רמז.",
+          hinted: "שאלה, לא פתרון. אפשר לבקש עוד רמז, או להמשיך.",
+          pressed: "הסטודנט לחץ על ״סיימתי״.",
+          quietGood: "כל השורות נכונות, אז PrivTeach שותק. ״סיימתי״ בודק את הפתרון.",
+          exerciseDone: "✓ התרגיל הושלם",
+          proofDone: "✓ ההוכחה הושלמה"
+        },
+        fix: "לתקן את שורה 2",
+        replay: "הפעלה מחדש",
+        badge: {
+          mistake: "רמז",
+          ok: "מצוין",
+          idle: "עזרה"
+        },
+        lineNo: "שורה 2",
+        yourLine: "השורה שלך",
+        hintText: "מה האיבר האחרון כשפותחים את $(x - 3)^2$?",
+        inChat: "שאל בצ'אט",
+        clearer: "רמז ברור יותר",
+        close: "סגור",
+        settings: "הגדרות",
+        minimize: "מזער",
+        done: "סיימתי",
+        recheck: "סיימתי (בדוק)",
+        checking: "בודק…",
+        giveHint: "תן לי רמז",
+        send: "שלח",
+        placeholder: "שאל שאלה על הפתרון…",
+        empty: "אפשר לשאול על הפתרון שכתבת, או לבקש רמז לצעד הבא.",
+        you: "אתה",
+        thinking: "חושב…",
+        stuck: "נתקעתי. תן לי רמז קטן לצעד הבא, בלי לפתור.",
+        clearerAnswer: "אפשר לכתוב את זה כ-$(x - 3)(x - 3)$ ולהסתכל רק על שני המספרים. כמה זה $(-3)\\cdot(-3)$, ומה הסימן?",
+        stuckWrong: "לפני הצעד הבא, כדאי לחזור לשורה 2. מה האיבר האחרון כשפותחים את $(x - 3)^2$?",
+        stuckStart: "כדאי לפתוח קודם את הריבוע. אילו שלושה איברים מתקבלים?",
+        stuckNext: "אפשר לכנס את המספרים ואז לחלק הכול בגורם המשותף. מה נשאר?",
+        stuckDone: "אפשר להציב כל $x$ בחזרה בשורה 1. מתקבל $0$?",
+        scripted: "התשובות בהדגמה הזו כתובות מראש. באפליקציה המורה עונה על השאלה שלך לפי מה שכתבת.",
+        checked: "בדיקה הושלמה",
+        good: "נראה טוב! לא מצאתי טעות.",
+        notYet: "עוד לא",
+        nothing: "אין עדיין פתרון לבדיקה. כתוב משהו ונסה שוב.",
+        pick: "בחירת דוגמה",
+        examples: {
+          mistake: "טעות בהתחלה",
+          stuck: "תקועים בהוכחה",
+          good: "הכול נכון"
+        },
+        questions: {
+          stuck: "הוכיחו שכל ערך עצמי של מטריצה ממשית סימטרית הוא ממשי.",
+          mistake: "פתרו את המשוואה $2(x - 3)^2 - 8 = 0$.",
+          good: "מצאו את המטריצה ההופכית של $A = \\begin{pmatrix} 2 & 1 \\\\ 5 & 3 \\end{pmatrix}$ ובדקו את התשובה."
+        },
+        yes: "כן",
+        no: "לא",
+        needHelp: "צריך עזרה?",
+        offer: "נתקעת? רוצה רמז?",
+        goOn: "להמשיך את ההוכחה",
+        proofHints: [
+          "יש לך $Av = \\lambda v$. מה קורה אם לוקחים את הצמוד המשוחלף של שני האגפים?",
+          "המטריצה $A$ ממשית וסימטרית, ולכן הצמוד המשוחלף שלה הוא $A$. אז מה זה $\\bar{v}^{T}A$?"
+        ],
+        stuckGood: "הכיוון שלך נכון. איזה חלק של השאלה עוד פתוח?",
+        work: {
+          wrong: [
+            "$2(x - 3)^2 - 8 = 0$",
+            "$2(x^2 - 6x - 9) - 8 = 0$",
+            "$2x^2 - 12x - 26 = 0$",
+            "$x^2 - 6x - 13 = 0$"
+          ],
+          right: [
+            "$2(x - 3)^2 - 8 = 0$",
+            "$2(x^2 - 6x + 9) - 8 = 0$",
+            "$2x^2 - 12x + 10 = 0$",
+            "$x^2 - 6x + 5 = 0$",
+            "$(x - 1)(x - 5) = 0$",
+            "$x = 1$ או $x = 5$"
+          ],
+          stuck: [
+            "יהי $Av = \\lambda v$, $v \\neq 0$.",
+            "אז"
+          ],
+          proof: [
+            "יהי $Av = \\lambda v$, $v \\neq 0$.",
+            "אז $\\bar{v}^{T}A = \\bar{\\lambda}\\bar{v}^{T}$",
+            "$\\bar{v}^{T}Av = \\lambda \\bar{v}^{T}v = \\bar{\\lambda}\\bar{v}^{T}v$",
+            "$(\\lambda - \\bar{\\lambda})\\lVert v\\rVert^2 = 0 \\;\\Rightarrow\\; \\lambda = \\bar{\\lambda}\\;\\;\\blacksquare$"
+          ],
+          good: [
+            "$\\det A = 2\\cdot 3 - 1\\cdot 5 = 1$",
+            "$A^{-1} = \\begin{pmatrix} 3 & -1 \\\\ -5 & 2 \\end{pmatrix}$",
+            "$A\\,A^{-1} = \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix} = I$"
+          ]
         }
-      },
-      tick: "שורה 4 נכונה", first: "אשמח לרמז", deeper: "רמז עמוק יותר",
-      last: "זה הרמז העמוק ביותר. השורה הבאה שלך.", dismiss: "סגירה", replay: "הפעלה מחדש", reopen: "להציג שוב את הרמז", workspace: "סביבת עבודה מדומה"
+      }
     },
     bento: {
       title: "בינה, בתנאים שלך.",
