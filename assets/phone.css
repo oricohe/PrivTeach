@@ -1,0 +1,57 @@
+/* Phones only. Loaded last, so it wins over style.css and demo.css. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:767px){
+  /* text: nothing you need to read is under 13px */
+  .display{text-wrap:balance}
+  html:not([lang=he]) .h-hero{font-size:clamp(28px,9vw,40px)}
+  .lede,.demo-line,.demo-now p,.plat p,.how-list span:not(.how-ic),.privacy,.dl-key,.foot{font-size:16px!important;line-height:1.45}
+  .privacy,.dl-key,.foot{font-size:15px!important}
+  .avail-strip{font-size:14px;gap:10px}.avail-strip li{white-space:nowrap}
+  .check small,.badge{font-size:13px}
+  .how-list{gap:16px}.how-list b{font-size:17px}
+  .section{padding:52px 0}
+  .lang button{min-height:40px;min-width:42px;font-size:15px}
+  summary{min-height:44px;display:list-item;padding-block:10px}
+  .btn.full{padding-inline:12px;font-size:16px}
+  .product-shot{margin-top:32px}
+  .dl-card{padding:22px 20px}
+  main>section[id]{scroll-margin-top:24px}
+
+  /* examples: tabs, what is happening, the window, then the hint levels */
+  .demo-side{display:contents}
+  .demo-ex{order:1}.demo-now{order:2}#demo-screen{order:3}#pt-card{order:4}
+  .demo-wrap{min-height:0;gap:12px}
+  .demo-ex button{font-size:15px;min-height:56px}
+  .demo-ex small{font-size:12px}
+  .demo-now p{min-height:2.9em}
+  #demo-screen,[data-device=ipad]{height:540px!important}
+  #pt-messages{height:250px}
+  .pt-lyx-tools{display:none}
+  #pt-levels .pt-face{font-size:15px;padding-block:11px}
+  #pt-levelHint{font-size:14px;min-height:0}
+  .pt-lyx-menu{gap:18px}.pt-lyx-menu span:nth-child(n+6){display:none}
+  .pt-page{font-size:16px}
+  .pt-ipad-status em{font-size:12px}
+
+  /* platform cards: one per screen, no empty space, readable mock-ups */
+  .plat-grid{margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
+  .plat-grid>.plat{flex-basis:88%}
+  .plat{padding:20px}
+  .plat h3{font-size:24px}
+  .plat>.device{margin-top:0}
+  .plat>.laptop,.plat>.browser{flex:1;display:flex;flex-direction:column}
+  .plat>p{margin-bottom:20px}
+  .laptop .screen{aspect-ratio:auto;flex:1;min-height:290px;margin:0 2%}
+  .app-win{inset:10px;font-size:14px}
+  .lyx-menu{gap:14px;padding:8px 12px}.lyx-menu span:last-child{display:none}
+  .laptop .dev-hint{position:absolute;inset:auto 18px 18px;top:auto;margin:0;font-size:15px}
+  .ol{flex:1;grid-template-columns:1fr;aspect-ratio:auto;font-size:13px}
+  .ol-src{display:none}
+  .ol-pdf{padding:12px 12px 0}
+  .pdf-page{height:auto}
+  .browser .dev-hint{font-size:15px;width:auto;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+  .chrome-bar .tab{font-size:13px;white-space:nowrap;padding-inline:10px}.chrome-bar{gap:6px}
+  .ipad-q{font-size:13px;padding:12px}
+  .ipad-screen{aspect-ratio:auto;height:250px;grid-template-columns:42% 1fr}
+  html[dir=rtl] .car-btn{transform:none}
+}

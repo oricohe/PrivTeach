@@ -7,7 +7,7 @@ window.I18N = {
       sub: "PrivTeach follows your work as you study. It notices when you hesitate or take a wrong turn, and steps in only as much as you allow.",
       primary: "Try the demo", secondary: "Join Early Access"
     },
-    avail: { lyx: "Available now: LyX on Windows", overleaf: "Available now: Overleaf in Chrome", ipad: "iPad: GoodNotes and Notability" },
+    avail: { lyx: "Available now: LyX on Windows", overleaf: "Available now: Overleaf and Typst in Chrome", ipad: "iPad: GoodNotes and Notability" },
     demo: {
       title: "Try the hint levels.",
       line: "Three examples in the app’s own window. They play by themselves, and every button works. The writing and the answers are scripted.",
@@ -168,7 +168,7 @@ window.I18N = {
         s2: "Double-click PrivTeach.exe. If Windows warns about an unknown publisher, choose “More info”, then “Run anyway”.",
         s3: "The first time, connect LyX while it’s closed and paste your Kotama key.",
         s4: "Add an assignment with its PDF, open a document in LyX and press Start." },
-      chrome: { t: "PrivTeach for Chrome", d: "A Chrome extension that works right inside your Overleaf project.", cta: "Download for Chrome",
+      chrome: { t: "PrivTeach for Chrome", d: "A Chrome extension that works right inside your Overleaf or Typst project.", cta: "Download for Chrome",
         s1: "Extract the zip to a permanent place, then open chrome://extensions in Chrome.",
         s2: "Turn on Developer mode in the top corner.",
         s3: "Click “Load unpacked”.",
@@ -201,7 +201,7 @@ window.I18N = {
       sub: "PrivTeach עוקב אחרי העבודה שלך בזמן הלמידה. הוא מזהה היסוס או פנייה לא נכונה, ומתערב רק במידה שבחרת.",
       primary: "לנסות את ההדגמה", secondary: "להצטרף לגישה מוקדמת"
     },
-    avail: { lyx: "זמין עכשיו: LyX ב-Windows", overleaf: "זמין עכשיו: Overleaf ב-Chrome", ipad: "iPad: GoodNotes ו-Notability" },
+    avail: { lyx: "זמין עכשיו: LyX ב-Windows", overleaf: "זמין עכשיו: Overleaf ו-Typst ב-Chrome", ipad: "iPad: GoodNotes ו-Notability" },
     demo: {
       title: "נסו את רמות הרמז.",
       line: "שלוש דוגמאות בחלון של האפליקציה עצמה. הן רצות לבד, וכל הכפתורים עובדים. הכתיבה והתשובות כתובות מראש.",
@@ -362,7 +362,7 @@ window.I18N = {
         s2: "לחצו פעמיים על PrivTeach.exe. אם Windows מזהיר מפני מפרסם לא מוכר, בחרו ״מידע נוסף״ ואז ״הפעל בכל זאת״.",
         s3: "בפעם הראשונה, חברו את LyX כשהוא סגור והדביקו את מפתח ה-Kotama.",
         s4: "הוסיפו מטלה עם ה-PDF שלה, פתחו מסמך ב-LyX ולחצו ״התחל״." },
-      chrome: { t: "PrivTeach ל-Chrome", d: "תוסף ל-Chrome שעובד ישירות בתוך פרויקט ה-Overleaf שלך.", cta: "הורדה ל-Chrome",
+      chrome: { t: "PrivTeach ל-Chrome", d: "תוסף ל-Chrome שעובד ישירות בתוך פרויקט ה-Overleaf או ה-Typst שלך.", cta: "הורדה ל-Chrome",
         s1: "חלצו את ה-zip למקום קבוע, ואז פתחו את chrome://extensions בדפדפן Chrome.",
         s2: "הפעילו את Developer mode (מצב פיתוח) בפינה העליונה.",
         s3: "לחצו על Load unpacked (טעינת תוסף שלא נארז).",
