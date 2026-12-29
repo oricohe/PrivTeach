@@ -82,6 +82,7 @@ window.I18N = {
         notYet: "Not yet",
         nothing: "There’s no solution to check yet. Write something and try again.",
         pick: "Pick an example",
+        soon: "Preview: coming soon",
         examples: {
           mistake: "An early mistake",
           stuck: "Stuck on a proof",
@@ -149,9 +150,9 @@ window.I18N = {
     platforms: {
       title: "Works today where you already study.",
       sub: "Two ways to use PrivTeach right now, with iPad on the way.",
-      now: "Available now", soon: "Coming soon", prev: "Previous", next: "Next",
+      dl: "Downloads", now: "Available now", soon: "Coming soon", prev: "Previous", next: "Next",
       lyx: { t: "LyX on Windows", d: "A side panel next to your LyX document that nudges you while you write." },
-      overleaf: { t: "Overleaf in Chrome", d: "A Chrome extension that works right inside your Overleaf project." },
+      overleaf: { t: "Overleaf and Typst in Chrome", d: "One Chrome extension that works right inside your Overleaf or Typst project." },
       ipad: { t: "iPad: GoodNotes and Notability", d: "We’re building PrivTeach for your handwritten notes in GoodNotes and Notability. Join the waitlist to hear first when it’s ready." },
       ipadCta: "Tell me when iPad is ready",
       lyxHint: "Your fit decays too fast. Which term sets the damping?",
@@ -275,6 +276,7 @@ window.I18N = {
         notYet: "עוד לא",
         nothing: "אין עדיין פתרון לבדיקה. כתוב משהו ונסה שוב.",
         pick: "בחירת דוגמה",
+        soon: "תצוגה מקדימה: בקרוב",
         examples: {
           mistake: "טעות בהתחלה",
           stuck: "תקועים בהוכחה",
@@ -342,9 +344,9 @@ window.I18N = {
     platforms: {
       title: "עובד כבר היום, איפה שלומדים.",
       sub: "שתי דרכים להשתמש ב-PrivTeach כבר עכשיו, ו-iPad בדרך.",
-      now: "זמין עכשיו", soon: "בקרוב", prev: "הקודם", next: "הבא",
+      dl: "להורדות", now: "זמין עכשיו", soon: "בקרוב", prev: "הקודם", next: "הבא",
       lyx: { t: "LyX ב-Windows", d: "פאנל צד ליד מסמך ה-LyX שלך, שמכוון אותך תוך כדי כתיבה." },
-      overleaf: { t: "Overleaf ב-Chrome", d: "תוסף ל-Chrome שעובד ישירות בתוך פרויקט ה-Overleaf שלך." },
+      overleaf: { t: "Overleaf ו-Typst ב-Chrome", d: "תוסף אחד ל-Chrome, שעובד ישירות בתוך פרויקט ה-Overleaf או ה-Typst שלך." },
       ipad: { t: "iPad: GoodNotes ו-Notability", d: "אנחנו בונים את PrivTeach לסיכומים בכתב יד ב-GoodNotes וב-Notability. הצטרפו לרשימת ההמתנה כדי לשמוע ראשונים כשהוא מוכן." },
       ipadCta: "לעדכן אותי כש-iPad מוכן",
       lyxHint: "ההתאמה דועכת מהר מדי. איזה איבר קובע את הריסון?",

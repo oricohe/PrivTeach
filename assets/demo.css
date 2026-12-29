@@ -122,3 +122,52 @@ html[lang=he] .pt-page{font-family:"David Libre","Times New Roman",Heebo,serif}
   #pt-input{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){#pt-done.pt-nudge{animation:none;box-shadow:0 0 0 4px rgba(99,102,241,.35)}}
+
+/* ---------- where each example is written: LyX, an iPad or a plain page ---------- */
+.demo-wrap{min-height:636px}
+.demo-ex small{font-size:12px;font-weight:600;color:var(--slate);background:rgba(0,0,0,.06);border-radius:999px;padding:2px 8px;margin-inline-start:4px;white-space:nowrap}
+#demo-screen:not([data-device=page]) [data-on=page],#demo-screen:not([data-device=lyx]) [data-on=lyx],#demo-screen:not([data-device=ipad]) [data-on=ipad]{display:none}
+.pt-doc svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* LyX on Windows */
+.pt-lyx{font:13px "Segoe UI",system-ui,sans-serif;color:#1f1f1f;background:#f0f0f0;white-space:nowrap}
+.pt-lyx-title{display:flex;align-items:center;height:30px;padding-inline-start:12px;background:#fff;font-size:12px}
+.pt-lyx-title span{flex:1}.pt-lyx-title i{width:42px;text-align:center;font-style:normal;font-size:11px}
+.pt-lyx-menu{display:flex;gap:16px;height:26px;align-items:center;padding:0 12px;background:#fff;overflow:hidden}
+.pt-lyx-tools{display:flex;gap:12px;height:36px;align-items:center;padding:0 10px;border-block:1px solid #d9d9d9;color:#3c4a63;overflow:hidden}
+.pt-lyx-tools b{display:flex;justify-content:space-between;width:128px;flex:none;padding:3px 8px;border:1px solid #bdbdbd;background:#fff;font-weight:400;color:#1f1f1f}
+.pt-lyx-tools s{width:1px;height:20px;background:#cfcfcf;flex:none}
+[data-device=lyx]{border-radius:10px!important}
+[data-device=lyx] .pt-page{margin:0;border:0;border-radius:0;box-shadow:none;background:#faf0e6;color:#000;padding-top:22px}
+[data-device=lyx] .pt-page .katex{color:#00008b}
+
+/* iPad with handwriting */
+[data-device=ipad]{height:632px!important;border:14px solid #1d1d1f!important;border-radius:36px!important}
+.pt-ipad{background:#f9f9f9;font-family:Inter,sans-serif;color:#1d1d1f}
+.pt-ipad-status{display:flex;align-items:center;gap:12px;height:28px;padding:0 20px;font-size:12px}
+.pt-ipad-status em{font:600 11px Inter,Heebo,sans-serif;background:var(--accent-soft);color:#0062c4;border-radius:999px;padding:2px 10px}
+.pt-ipad-tools{display:flex;gap:18px;align-items:center;height:38px;padding:0 18px;border-bottom:1px solid var(--line)}
+.pt-ipad-tools svg:nth-child(1){color:#0071e3}.pt-ipad-tools svg:nth-child(2){color:#0071e3;background:var(--accent-soft);border-radius:7px;box-shadow:0 0 0 5px var(--accent-soft)}
+.pt-ipad-tools u{width:16px;height:16px;border-radius:50%;flex:none}
+[data-device=ipad] .pt-page{margin:0;border:0;border-radius:0;box-shadow:none;padding-top:20px;background:#fffdf7 linear-gradient(rgba(0,113,227,.1) 1px,transparent 1px) 0 0/100% 46px}
+[data-device=ipad] #pt-lines{color:#23304d;font-family:Caveat,"Gveret Levin",cursive;font-size:30px;line-height:1.1;gap:10px}
+[data-device=ipad] #pt-lines .pt-row{min-height:42px}
+[data-device=ipad] #pt-lines .katex{font-size:.92em}
+[data-device=ipad] #pt-lines .katex :is(.mathnormal,.mopen,.mclose,.mpunct){font-family:Caveat,"Segoe Print",KaTeX_Math,KaTeX_Main,cursive;font-style:normal}
+[data-device=ipad] #pt-lines .pt-row:last-child>span::after{content:"";display:inline-block;width:30px;height:30px;margin-inline:4px -34px;vertical-align:4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M2 28l3-8L22 3l5 5L10 25z' fill='%23fff' stroke='%2386868b' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M2 28l1.6-4.2 2.6 2.6z' fill='%2323304d'/%3E%3C/svg%3E") center/contain no-repeat}
+html[dir=rtl] [data-device=ipad] #pt-lines [dir=auto]::after{direction:ltr}
+@media (max-width:767px){
+  .demo-ex small{display:block;width:fit-content;margin:3px auto 0;font-size:11px}
+  [data-device=ipad]{height:672px!important;border-width:9px!important;border-radius:28px!important}
+  [data-device=ipad] #pt-lines{font-size:20px;gap:4px}
+}
+
+/* ---------- the product picture at the top ---------- */
+.product-shot{display:block;width:100%;max-width:980px;height:auto;margin:44px auto 0}
+html[lang=he] .product-shot[data-lang-only=en],html:not([lang=he]) .product-shot[data-lang-only=he]{display:none}
+
+/* ---------- platforms: Downloads button and the Typst tab ---------- */
+.plat-dl{margin:24px 0 40px}
+.chrome-bar .tab-off{background:none;opacity:.6;box-shadow:none}
+@media (max-width:767px){[data-device=ipad] #pt-lines .pt-row:last-child>span::after{display:none}}
+.lg-typst{background:#239dad;color:#fff}

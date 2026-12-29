@@ -10,7 +10,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&family=Caveat:wght@500;600&family=Gveret+Levin&display=swap" />
   <link rel="stylesheet" href="assets/style.css" />
   <link rel="stylesheet" href="assets/katex/katex.min.css" />
   <link rel="stylesheet" href="assets/demo.css" />
@@ -50,6 +50,8 @@
           <li><span class="dot on"></span><span data-i18n="avail.overleaf"></span></li>
           <li class="soon"><span class="dot soon"></span><span data-i18n="avail.ipad"></span><span class="soon-pill" data-i18n="platforms.soon"></span></li>
         </ul>
+        <img class="product-shot" data-lang-only="en" src="assets/product-en.webp" width="2200" height="1400" loading="lazy" alt="PrivTeach on a laptop in LyX, giving a hint about line 2, and on an iPad, offering a hint. The iPad version is coming soon.">
+        <img class="product-shot" data-lang-only="he" src="assets/product-he.webp" width="2200" height="1400" loading="lazy" alt="PrivTeach במחשב נייד בתוך LyX, נותן רמז על שורה 2, ועל iPad, מציע רמז. גרסת ה-iPad בקרוב.">
       </div>
     </section>
 
@@ -61,8 +63,8 @@
         <div class="demo-wrap">
           <div class="demo-side">
             <div class="demo-ex" role="group" data-i18n-aria="demo.app.pick">
-              <button type="button" id="pt-ex-mistake" data-i18n="demo.app.examples.mistake"></button>
-              <button type="button" id="pt-ex-stuck" data-i18n="demo.app.examples.stuck"></button>
+              <button type="button" id="pt-ex-mistake"><span data-i18n="demo.app.examples.mistake"></span> <small>LyX</small></button>
+              <button type="button" id="pt-ex-stuck"><span data-i18n="demo.app.examples.stuck"></span> <small>iPad</small></button>
               <button type="button" id="pt-ex-good" data-i18n="demo.app.examples.good"></button>
             </div>
             <div class="pt-app" id="pt-card">
@@ -84,7 +86,16 @@
           </div>
           <div id="demo-screen" role="group" data-i18n-aria="demo.app.screen">
             <div class="pt-doc">
-              <div class="pt-docbar" data-i18n="demo.app.doc"></div>
+              <div class="pt-docbar" data-on="page" data-i18n="demo.app.doc"></div>
+              <div class="pt-lyx" data-on="lyx" dir="ltr" aria-hidden="true">
+                <div class="pt-lyx-title"><span>LyX: homework6.lyx</span><i>─</i><i>☐</i><i>✕</i></div>
+                <div class="pt-lyx-menu"><span>File</span><span>Edit</span><span>View</span><span>Insert</span><span>Navigate</span><span>Document</span><span>Tools</span><span>Help</span></div>
+                <div class="pt-lyx-tools"><b>Standard <small>▾</small></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h13l3 3v13H4zM8 4v5h7V4M8 20v-6h8v6"/></svg><s></s><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5M4 12h10a5 5 0 015 5"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l5 5-5 5M20 12H10a5 5 0 00-5 5"/></svg><s></s><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5H7l6 7-6 7h11"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 12h16M12 5v14"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+              </div>
+              <div class="pt-ipad" data-on="ipad" dir="ltr">
+                <div class="pt-ipad-status"><b>9:41</b><em data-i18n="demo.app.soon"></em></div>
+                <div class="pt-ipad-tools" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l8-9 6 6-7 8H8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 4 0 1014 0 7 4 0 10-14 0"/></svg><u style="background:#23304d"></u><u style="background:#0071e3"></u><u style="background:#c8102e"></u></div>
+              </div>
               <div class="pt-page">
                 <h4 data-i18n="demo.app.qTitle"></h4>
                 <p id="pt-q"></p>
@@ -133,6 +144,7 @@
       <div class="wrap">
         <h2 class="display h-section center narrow" data-i18n="platforms.title"></h2>
         <p class="lede center dim" data-i18n="platforms.sub"></p>
+        <p class="center plat-dl"><a href="#downloads" class="btn btn-primary" data-i18n="platforms.dl"></a></p>
         <div class="carousel">
         <div class="plat-grid" id="plat-track" tabindex="0" data-i18n-aria="platforms.title">
           <article class="plat">
@@ -156,11 +168,11 @@
             </div>
           </article>
           <article class="plat">
-            <div class="plat-top"><span data-logo="overleaf" class="big"></span><span class="badge on" data-i18n="platforms.now"></span></div>
+            <div class="plat-top"><span data-logo="overleaf" class="big"></span><span data-logo="typst" class="big"></span><span class="badge on" data-i18n="platforms.now"></span></div>
             <h3 data-i18n="platforms.overleaf.t"></h3>
             <p data-i18n="platforms.overleaf.d"></p>
             <div class="device browser" role="img" data-i18n-aria="platforms.overleafAlt">
-              <div class="chrome-bar"><span class="lights"><i></i><i></i><i></i></span><span class="tab">Overleaf · Lab report</span></div>
+              <div class="chrome-bar"><span class="lights"><i></i><i></i><i></i></span><span class="tab">Overleaf · Lab report</span><span class="tab tab-off">Typst</span></div>
               <div class="ol" dir="ltr">
                 <div class="ol-src"><div><span class="kw">\section</span>{Results}</div><div class="bars-text"><i style="width:92%"></i><i style="width:80%"></i></div><div><span class="kw">\section</span>{Conclusion}</div><div class="bars-text"><i style="width:88%"></i><i style="width:95%"></i><i style="width:40%"></i></div></div>
                 <div class="ol-pdf"><div class="pdf-page"><b>3&nbsp;&nbsp;Results</b><svg viewBox="0 0 160 56"><path d="M2 2V52H158" stroke="#1d1d1f" fill="none"/><path id="decay" fill="none" stroke="#0071e3" stroke-width="1.6"/></svg><b>4&nbsp;&nbsp;Conclusion</b><div class="bars-text"><i style="width:100%"></i><i style="width:84%"></i></div></div></div>

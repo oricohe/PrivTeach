@@ -8,7 +8,7 @@
   var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (id) { return document.getElementById("pt-" + id); };
 
-  var EXAMPLES = ["mistake", "stuck", "good"], example = "mistake";   // their lines are in i18n.js: demo.app.work
+  var EXAMPLES = ["mistake", "stuck", "good"], example = "mistake", DEVICE = { mistake: "lyx", stuck: "ipad", good: "page" };   // their lines are in i18n.js: demo.app.work
   var LEVELS = ["instant", "delayed", "end"], GIVE_TIME = 20, LINE_MS = reduced ? 150 : 1000, PAUSE_MS = 1300;
 
   var L, level = "instant", timers = [], started = false;
@@ -228,6 +228,7 @@
 
   function question() {
     EXAMPLES.forEach(function (k) { $("ex-" + k).setAttribute("aria-pressed", String(k === example)); });
+    root.dataset.device = DEVICE[example];
     rich($("q"), L.questions[example]);
   }
   function labels() {

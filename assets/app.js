@@ -23,6 +23,7 @@
      Until a file is there, a simple labelled badge shows instead. */
   var LOGOS = {
     lyx: { name: "LyX", glyph: '<path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M10 13h6M10 17h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' },
+    typst: { name: "Typst", glyph: '<path d="M10 4v12.5c0 2 1 3 2.6 3 1.2 0 2.2-.4 3-1M6.5 8.5h9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>' },
     overleaf: { name: "Overleaf", glyph: '<path d="M9 5c-2 0-3 1-3 3v2c0 1-1 2-2 2 1 0 2 1 2 2v2c0 2 1 3 3 3M15 5c2 0 3 1 3 3v2c0 1 1 2 2 2-1 0-2 1-2 2v2c0 2-1 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' },
     goodnotes: { name: "GoodNotes", glyph: '<path d="M5 19l3-1 10-10-2-2L6 16z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 8l2 2" stroke="currentColor" stroke-width="1.8"/>' },
     notability: { name: "Notability", glyph: '<rect x="5" y="4" width="14" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 9h6M9 13h6M9 17h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' }
