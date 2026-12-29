@@ -113,7 +113,12 @@ window.I18N = {
         s1: "Extract the whole folder from the zip to a permanent place. Don’t run it from inside the zip.",
         s2: "Double-click PrivTeach.exe. If Windows warns about an unknown publisher, choose “More info”, then “Run anyway”.",
         s3: "The first time, connect LyX while it’s closed and paste your Kotama key.",
-        s4: "Add an assignment with its PDF, open a document in LyX and press Start." }
+        s4: "Add an assignment with its PDF, open a document in LyX and press Start." },
+      chrome: { t: "PrivTeach for Chrome", d: "A Chrome extension that works right inside your Overleaf project.", cta: "Download for Chrome",
+        s1: "Extract the zip to a permanent place, then open chrome://extensions in Chrome.",
+        s2: "Turn on Developer mode in the top corner.",
+        s3: "Click “Load unpacked”.",
+        s4: "Pick the privteach-extension folder that has manifest.json inside. Then open PrivTeach from the toolbar and paste your Kotama key under “Kotama.ai Agent Settings” and press Save Settings." }
     },
     wait: {
       title: "Be first to study with it.",
@@ -248,7 +253,12 @@ window.I18N = {
         s1: "חלצו את כל התיקייה מה-zip למקום קבוע. לא להפעיל מתוך ה-zip.",
         s2: "לחצו פעמיים על PrivTeach.exe. אם Windows מזהיר מפני מפרסם לא מוכר, בחרו ״מידע נוסף״ ואז ״הפעל בכל זאת״.",
         s3: "בפעם הראשונה, חברו את LyX כשהוא סגור והדביקו את מפתח ה-Kotama.",
-        s4: "הוסיפו מטלה עם ה-PDF שלה, פתחו מסמך ב-LyX ולחצו ״התחל״." }
+        s4: "הוסיפו מטלה עם ה-PDF שלה, פתחו מסמך ב-LyX ולחצו ״התחל״." },
+      chrome: { t: "PrivTeach ל-Chrome", d: "תוסף ל-Chrome שעובד ישירות בתוך פרויקט ה-Overleaf שלך.", cta: "הורדה ל-Chrome",
+        s1: "חלצו את ה-zip למקום קבוע, ואז פתחו את chrome://extensions בדפדפן Chrome.",
+        s2: "הפעילו את Developer mode (מצב פיתוח) בפינה העליונה.",
+        s3: "לחצו על Load unpacked (טעינת תוסף שלא נארז).",
+        s4: "בחרו את התיקייה privteach-extension שבתוכה נמצא manifest.json. אחר כך פתחו את PrivTeach מסרגל הכלים הדביקו את מפתח ה-Kotama תחת Kotama.ai Agent Settings ולחצו Save Settings." }
     },
     wait: {
       title: "ללמוד איתו לפני כולם.",
