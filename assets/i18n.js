@@ -109,8 +109,8 @@ window.I18N = {
     downloads: {
       title: "Downloads", how: "How to install",
       key: "PrivTeach needs a Kotama key. To get one, contact the PrivTeach team.",
-      lyx: { t: "PrivTeach for LyX", d: "A side panel next to your LyX document that nudges you while you write.", cta: "Download for Windows",
-        s1: "Extract the whole folder from the zip to a permanent place. Don’t run it from inside the zip.",
+      lyx: { t: "PrivTeach for LyX", d: "A side panel next to your LyX document that nudges you while you write.", cta: "Download for Windows (32 MB)",
+        s1: "Move PrivTeach.exe from your downloads to a permanent place, such as the desktop. It’s one file, with nothing to extract.",
         s2: "Double-click PrivTeach.exe. If Windows warns about an unknown publisher, choose “More info”, then “Run anyway”.",
         s3: "The first time, connect LyX while it’s closed and paste your Kotama key.",
         s4: "Add an assignment with its PDF, open a document in LyX and press Start." },
@@ -249,8 +249,8 @@ window.I18N = {
     downloads: {
       title: "הורדות", how: "איך מתקינים",
       key: "כדי להשתמש ב-PrivTeach צריך מפתח Kotama. לקבלת מפתח, פנו לצוות PrivTeach.",
-      lyx: { t: "PrivTeach ל-LyX", d: "פאנל צד ליד מסמך ה-LyX שלך, שמכוון אותך תוך כדי כתיבה.", cta: "הורדה ל-Windows",
-        s1: "חלצו את כל התיקייה מה-zip למקום קבוע. לא להפעיל מתוך ה-zip.",
+      lyx: { t: "PrivTeach ל-LyX", d: "פאנל צד ליד מסמך ה-LyX שלך, שמכוון אותך תוך כדי כתיבה.", cta: "הורדה ל-Windows (32 MB)",
+        s1: "העבירו את PrivTeach.exe מתיקיית ההורדות למקום קבוע, למשל שולחן העבודה. זה קובץ אחד, ואין מה לחלץ.",
         s2: "לחצו פעמיים על PrivTeach.exe. אם Windows מזהיר מפני מפרסם לא מוכר, בחרו ״מידע נוסף״ ואז ״הפעל בכל זאת״.",
         s3: "בפעם הראשונה, חברו את LyX כשהוא סגור והדביקו את מפתח ה-Kotama.",
         s4: "הוסיפו מטלה עם ה-PDF שלה, פתחו מסמך ב-LyX ולחצו ״התחל״." },
