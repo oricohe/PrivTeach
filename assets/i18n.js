@@ -1,7 +1,7 @@
 /* PrivTeach site copy. Inline math goes between backticks; ^{..} is superscript. */
 window.I18N = {
   en: {
-    nav: { overview: "Overview", why: "Why PrivTeach", how: "How it works", demo: "Live demo", platforms: "Platforms", join: "Join the waitlist", lang: "Language" },
+    nav: { overview: "Overview", why: "Why PrivTeach", how: "How it works", demo: "Live demo", platforms: "Platforms", downloads: "Downloads", join: "Join the waitlist", lang: "Language" },
     hero: {
       title: "Your private tutor, quietly by your side.",
       sub: "PrivTeach follows your work as you study. It notices when you hesitate or take a wrong turn, and steps in only as much as you allow.",
@@ -106,6 +106,15 @@ window.I18N = {
       ipadQ: "Sketch the height of the ball over time. Mark the highest point.",
       lyxAlt: "Laptop with PrivTeach beside a LyX document", overleafAlt: "Chrome window with an Overleaf project and a PrivTeach hint", ipadAlt: "iPad preview with a problem and handwritten notes side by side"
     },
+    downloads: {
+      title: "Downloads", how: "How to install",
+      key: "PrivTeach needs a Kotama key. To get one, contact the PrivTeach team.",
+      lyx: { t: "PrivTeach for LyX", d: "A side panel next to your LyX document that nudges you while you write.", cta: "Download for Windows",
+        s1: "Extract the whole folder from the zip to a permanent place. Don’t run it from inside the zip.",
+        s2: "Double-click PrivTeach.exe. If Windows warns about an unknown publisher, choose “More info”, then “Run anyway”.",
+        s3: "The first time, connect LyX while it’s closed and paste your Kotama key.",
+        s4: "Add an assignment with its PDF, open a document in LyX and press Start." }
+    },
     wait: {
       title: "Be first to study with it.",
       sub: "Leave your name, Gmail and phone number. We’ll get in touch when your invite is ready.",
@@ -127,7 +136,7 @@ window.I18N = {
   },
 
   he: {
-    nav: { overview: "סקירה", why: "למה PrivTeach", how: "איך זה עובד", demo: "הדגמה חיה", platforms: "פלטפורמות", join: "לרשימת ההמתנה", lang: "שפה" },
+    nav: { overview: "סקירה", why: "למה PrivTeach", how: "איך זה עובד", demo: "הדגמה חיה", platforms: "פלטפורמות", downloads: "הורדות", join: "לרשימת ההמתנה", lang: "שפה" },
     hero: {
       title: "המורה הפרטי שלך, בשקט לצד המסך.",
       sub: "PrivTeach עוקב אחרי העבודה שלך בזמן הלמידה. הוא מזהה היסוס או פנייה לא נכונה, ומתערב רק במידה שבחרת.",
@@ -231,6 +240,15 @@ window.I18N = {
       overleafHint: "המסקנה מזכירה ריסון. איפה מדדת אותו?",
       ipadQ: "שרטטו את גובה הכדור לאורך הזמן. סמנו את הנקודה הגבוהה ביותר.",
       lyxAlt: "מחשב נייד עם PrivTeach ליד מסמך LyX", overleafAlt: "חלון Chrome עם פרויקט Overleaf ורמז מ-PrivTeach", ipadAlt: "תצוגה מקדימה של iPad עם תרגיל וסיכום בכתב יד"
+    },
+    downloads: {
+      title: "הורדות", how: "איך מתקינים",
+      key: "כדי להשתמש ב-PrivTeach צריך מפתח Kotama. לקבלת מפתח, פנו לצוות PrivTeach.",
+      lyx: { t: "PrivTeach ל-LyX", d: "פאנל צד ליד מסמך ה-LyX שלך, שמכוון אותך תוך כדי כתיבה.", cta: "הורדה ל-Windows",
+        s1: "חלצו את כל התיקייה מה-zip למקום קבוע. לא להפעיל מתוך ה-zip.",
+        s2: "לחצו פעמיים על PrivTeach.exe. אם Windows מזהיר מפני מפרסם לא מוכר, בחרו ״מידע נוסף״ ואז ״הפעל בכל זאת״.",
+        s3: "בפעם הראשונה, חברו את LyX כשהוא סגור והדביקו את מפתח ה-Kotama.",
+        s4: "הוסיפו מטלה עם ה-PDF שלה, פתחו מסמך ב-LyX ולחצו ״התחל״." }
     },
     wait: {
       title: "ללמוד איתו לפני כולם.",

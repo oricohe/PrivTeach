@@ -597,3 +597,14 @@ html[lang=he] .pt-card{font-family:Heebo,Inter,sans-serif}
 }
 .stage .sf-body{padding-bottom:118px}
 @media (max-width:767px){.stage .sf-body{padding-bottom:112px}}
+
+/* ---------- downloads ---------- */
+.dl-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin-top:48px}
+.dl-card{flex:0 1 480px;padding:32px}
+.dl-card h3{font-size:26px;letter-spacing:-.02em;line-height:1.15;margin:16px 0 0}
+.dl-card p{margin:10px 0 24px;font-size:17px}
+.dl-card details{margin-top:18px;font-size:15px}
+.dl-card summary{cursor:pointer;color:#0066cc;font-weight:500;padding:8px 0}
+.dl-card ol{list-style:decimal;margin:8px 0 0;padding-inline-start:22px}
+.dl-card li{margin-top:8px;line-height:1.5}
+.dl-key{margin:28px 0 0;font-size:15px}
